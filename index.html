@@ -4,290 +4,298 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GKS Soluções Digitais</title>
-<meta name="description" content="Sistemas para mercados, atacarejos e lojas do interior: o Mercado Ágil, gestão e frente de caixa, e o ÁgilCast, as TVs de ofertas da loja.">
+<meta name="description" content="Software para mercados, atacarejos e lojas do interior: o Mercado Ágil, gestão e frente de caixa que vende sem internet, e o ÁgilCast, as TVs de ofertas da loja.">
 <meta property="og:title" content="GKS Soluções Digitais">
-<meta property="og:description" content="Sistemas para o comércio que não pode parar: Mercado Ágil e ÁgilCast.">
+<meta property="og:description" content="Software para o varejo que não pode parar: Mercado Ágil e ÁgilCast.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gks-solucoes-digitais.github.io/img/caixa-mercado-agil.jpg">
-<meta name="theme-color" content="#14181F">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314181F'/%3E%3Crect y='46' width='64' height='18' fill='%23FFD60A'/%3E%3Ctext x='32' y='37' font-family='Arial Narrow,Arial' font-weight='700' font-size='24' fill='%23fff' text-anchor='middle'%3EGKS%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="assets/fonts/archivo-narrow-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D12'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='%23fff' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face { font-family: "Archivo"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("assets/fonts/archivo-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family: "Archivo"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("assets/fonts/archivo-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-  @font-face { font-family: "Archivo Narrow"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("assets/fonts/archivo-narrow-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family: "Archivo Narrow"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("assets/fonts/archivo-narrow-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/schibsted-grotesk-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/schibsted-grotesk-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
   :root {
-    --papel: #FFFFFF;
-    --zebra: #F4F5F1;
-    --tinta: #14181F;
-    --tinta-2: #48505C;
-    --fio: #D6D9D2;
+    --fundo: #FFFFFF;
+    --fundo-2: #F6F6F4;
+    --tinta: #0B0D12;
+    --tinta-2: #4A4F59;
+    --tinta-3: #6B707A;
+    --fio: #E6E6E2;
     --verde: #15803D;
+    --verde-claro: #EEF6F0;
     --azul: #0066FF;
-    --amarelo: #FFD60A;
-    --linha: 56px;
-    --estreita: "Archivo Narrow", "Arial Narrow", sans-serif;
-    --corpo: "Archivo", system-ui, sans-serif;
+    --ciano: #00C2FF;
+    --azul-claro: #EEF4FF;
+    --raio: 14px;
+    --sombra: 0 18px 50px -18px rgba(11, 13, 18, 0.28), 0 4px 12px -4px rgba(11, 13, 18, 0.08);
+    --saida: cubic-bezier(.16, 1, .3, 1);
     color-scheme: light;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scrollbar-color: var(--tinta) var(--zebra); }
-  body { margin: 0; background: var(--papel); color: var(--tinta); font-family: var(--corpo); font-size: 17px; line-height: 1.55; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
-  ::selection { background: var(--amarelo); color: var(--tinta); }
+  html { scroll-behavior: smooth; scrollbar-color: #B9BCC2 var(--fundo-2); }
+  body { margin: 0; background: var(--fundo); color: var(--tinta); font-family: "Schibsted Grotesk", system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  ::selection { background: var(--tinta); color: #fff; }
   img { display: block; max-width: 100%; height: auto; }
-  a { color: inherit; text-underline-offset: 3px; }
-  :focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
-  .faixa-tinta :focus-visible, .rodape :focus-visible { outline-color: var(--amarelo); }
-  h1, h2, h3, p { margin: 0; }
-  .folha { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+  a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; border-radius: 6px; }
+  .escuro :focus-visible { outline-color: #fff; }
+  h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  section[id] { scroll-margin-top: 76px; }
+  .folha { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
   @media (min-width: 760px) { .folha { padding: 0 32px; } }
 
-  /* Timbre do fornecedor */
-  .timbre { border-top: 10px solid var(--tinta); padding: 28px 0 24px; }
-  .timbre .folha { display: grid; gap: 22px; }
-  @media (min-width: 900px) { .timbre .folha { grid-template-columns: 1fr 360px; align-items: end; gap: 40px; } }
-  .nome { font-family: var(--estreita); font-weight: 700; text-transform: uppercase; font-size: clamp(2.6rem, 8.4vw, 5.6rem); line-height: 0.9; letter-spacing: -0.01em; }
-  .nome span { display: block; }
-  .ramo { margin-top: 12px; font-size: 1rem; color: var(--tinta-2); }
-  .ficha { border: 2px solid var(--tinta); font-size: 0.92rem; margin: 0; }
-  .ficha div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 12px; border-top: 1px solid var(--fio); }
-  .ficha div:first-child { border-top: 0; background: var(--tinta); color: #fff; }
-  .ficha dt, .ficha dd { margin: 0; }
-  .ficha dt { font-family: var(--estreita); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
-  .ficha dd { text-align: right; }
-  .ficha a { font-weight: 600; }
+  /* Topo */
+  .topo { position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, 0.92); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; transition: border-color 200ms var(--saida); }
+  .topo.rolou { border-bottom-color: var(--fio); }
+  .topo .folha { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 68px; }
+  .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .marca-g { width: 32px; height: 32px; border-radius: 9px; background: var(--tinta); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 17px; letter-spacing: -0.02em; }
+  .marca-nome { font-weight: 600; font-size: 1.02rem; letter-spacing: -0.015em; line-height: 1.1; }
+  .marca-nome span { color: var(--tinta-3); font-weight: 500; }
+  .topo nav { display: none; gap: 28px; font-size: 0.95rem; color: var(--tinta-2); }
+  .topo nav a { text-decoration: none; transition: color 160ms var(--saida); }
+  .topo nav a:hover { color: var(--tinta); }
+  @media (min-width: 900px) { .topo nav { display: flex; } }
 
-  /* Barra de navegação */
-  .barra { position: sticky; top: 0; z-index: 5; background: var(--papel); border-top: 2px solid var(--tinta); border-bottom: 2px solid var(--tinta); }
-  .barra .folha { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 7px; padding-bottom: 7px; }
-  .barra nav { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; }
-  .barra nav a { font-family: var(--estreita); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.95rem; text-decoration: none; white-space: nowrap; padding: 6px 0; }
-  .barra nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .botao { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 46px; padding: 0 20px; border-radius: 10px; font: inherit; font-size: 0.98rem; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; border: 1px solid transparent; transition: background-color 180ms var(--saida), color 180ms var(--saida), border-color 180ms var(--saida), transform 180ms var(--saida); }
+  .botao svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .botao:active { transform: translateY(1px); }
+  .botao-cheio { background: var(--tinta); color: #fff; }
+  .botao-cheio:hover { background: #262A33; }
+  .botao-linha { border-color: #D3D4D0; color: var(--tinta); background: #fff; }
+  .botao-linha:hover { border-color: var(--tinta); }
+  .botao-pequeno { height: 38px; padding: 0 14px; font-size: 0.92rem; border-radius: 9px; }
+  .botao .seta { transition: transform 200ms var(--saida); }
+  .botao:hover .seta { transform: translateX(3px); }
 
-  .botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--estreita); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; border: 2px solid var(--tinta); padding: 10px 18px; font-size: 1rem; transition: background-color 160ms cubic-bezier(.16,1,.3,1), color 160ms cubic-bezier(.16,1,.3,1); white-space: nowrap; }
-  .botao svg { width: 20px; height: 20px; flex-shrink: 0; }
-  .botao-amarelo { background: var(--amarelo); color: var(--tinta); }
-  .botao-amarelo:hover { background: var(--tinta); color: var(--amarelo); }
-  .botao-tinta { background: var(--tinta); color: #fff; }
-  .botao-tinta:hover { background: #fff; color: var(--tinta); }
-  .botao-grande { padding: 16px 24px; font-size: 1.15rem; }
-
-  /* Título com o marca-texto */
-  .abertura { padding: 44px 0 30px; }
-  .abertura h1 { font-weight: 800; font-size: clamp(2.1rem, 5.4vw, 4.4rem); line-height: 1.04; letter-spacing: -0.025em; max-width: 15ch; text-wrap: balance; }
-  .marca-texto { background-image: linear-gradient(var(--amarelo), var(--amarelo)); background-repeat: no-repeat; background-position: 0 88%; background-size: 100% 0.42em; padding: 0 0.06em; }
+  /* Abertura */
+  .abertura { padding: 72px 0 0; overflow: hidden; }
+  @media (min-width: 760px) { .abertura { padding-top: 104px; } }
+  .abertura h1 { font-weight: 600; font-size: clamp(2.5rem, 6.6vw, 5rem); line-height: 1.02; letter-spacing: -0.035em; max-width: 13ch; text-wrap: balance; }
+  .abertura h1 span { color: var(--tinta-3); }
+  .abertura .linha-apoio { margin-top: 24px; max-width: 54ch; font-size: clamp(1.06rem, 1.6vw, 1.22rem); color: var(--tinta-2); line-height: 1.55; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .palco { position: relative; margin-top: 64px; }
+  .tela-caixa { border-radius: var(--raio); overflow: hidden; box-shadow: var(--sombra); background: #1A2D6B; }
   @media (prefers-reduced-motion: no-preference) {
-    .marca-texto { animation: passar 1100ms cubic-bezier(.16,1,.3,1) 350ms both; }
-    @keyframes passar { from { background-size: 0% 0.42em; } to { background-size: 100% 0.42em; } }
+    .tela-caixa { animation: assentar 1300ms var(--saida) 120ms both; }
+    @keyframes assentar { from { transform: translateY(28px) scale(0.985); box-shadow: 0 4px 10px -6px rgba(11,13,18,0.2); } to { transform: none; box-shadow: var(--sombra); } }
   }
-  .abertura p { margin-top: 18px; max-width: 62ch; font-size: 1.12rem; color: var(--tinta-2); }
-
-  /* Faixa de pedido */
-  .faixa-pedido { background: var(--amarelo); border-top: 2px solid var(--tinta); border-bottom: 2px solid var(--tinta); }
-  .faixa-pedido .folha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-top: 16px; padding-bottom: 16px; }
-  .faixa-pedido strong { display: block; font-family: var(--estreita); font-weight: 700; text-transform: uppercase; font-size: clamp(1.25rem, 2.6vw, 1.6rem); letter-spacing: 0.01em; line-height: 1.1; }
-  .faixa-pedido span { font-size: 0.98rem; }
-
-  /* A tabela */
-  .tabela { margin-top: 40px; }
-  .cabecalho-tabela { display: none; background: var(--tinta); color: #fff; grid-template-columns: 96px 1fr 170px; }
-  @media (min-width: 760px) { .cabecalho-tabela { display: grid; } }
-  .cabecalho-tabela div { font-family: var(--estreita); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9rem; padding: 10px 14px; }
-  .banda { color: #fff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px; padding: 14px; min-height: var(--linha); scroll-margin-top: 64px; }
-  .banda h2 { font-family: var(--estreita); font-weight: 700; text-transform: uppercase; font-size: clamp(1.35rem, 2.8vw, 1.9rem); letter-spacing: 0.01em; line-height: 1.1; }
-  .banda h2 small { font-size: 0.62em; font-weight: 500; letter-spacing: 0.04em; display: inline-block; margin-left: 6px; }
-  .banda .situacao { font-family: var(--estreita); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.86rem; border: 2px solid currentColor; padding: 3px 10px; }
-  .banda-verde { background: var(--verde); }
-  .banda-azul { background: var(--azul); }
-  .banda-tinta { background: var(--tinta); }
-  section[id] { scroll-margin-top: 60px; }
-  .wordmark-ac { font-family: var(--corpo); text-transform: none; letter-spacing: -0.01em; }
-  .wordmark-ac b { font-weight: 800; }
-  .wordmark-ac i { font-style: normal; font-weight: 400; }
-
-  .itens { list-style: none; margin: 0; padding: 0; }
-  .item { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 14px; border-bottom: 1px solid var(--fio); min-height: var(--linha); transition: background-color 200ms cubic-bezier(.16,1,.3,1); }
-  .item:nth-child(even) { background: var(--zebra); }
-  .item:hover { background: var(--amarelo); }
-  .cod { font-family: var(--estreita); font-weight: 700; font-size: 0.86rem; letter-spacing: 0.04em; color: var(--tinta-2); }
-  .desc { display: flex; align-items: baseline; gap: 10px; }
-  .desc b { font-weight: 600; }
-  .desc .pontos { display: none; }
-  .detalhe { color: var(--tinta-2); font-size: 0.95rem; }
-  .item:hover .detalhe, .item:hover .cod { color: var(--tinta); }
-  .onde { font-family: var(--estreita); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.9rem; margin-top: 4px; }
-  .onde::before { content: "Onde: "; color: var(--tinta-2); font-weight: 500; }
-  @media (min-width: 760px) {
-    .item { grid-template-columns: 96px 1fr 170px; gap: 0; align-items: baseline; padding: 0; }
-    .item > * { padding: 15px 14px; }
-    .item .meio { padding-right: 0; }
-    .desc .pontos { display: block; flex: 1; min-width: 24px; border-bottom: 2px dotted #9AA09A; transform: translateY(-4px); }
-    .detalhe { margin-top: 2px; }
-    .onde { margin-top: 0; }
-    .onde::before { content: none; }
+  .palco figcaption { margin-top: 14px; font-size: 0.86rem; color: var(--tinta-3); }
+  .tv-flutuante { display: none; }
+  .amostra { display: block; padding: 7px 4px 1px; font-size: 0.78rem; color: #A9AEB8; }
+  @media (min-width: 1000px) {
+    .palco { margin-right: 150px; }
+    .tv-flutuante { display: block; position: absolute; right: -150px; top: -96px; width: 330px; border-radius: 12px; padding: 8px; background: var(--tinta); box-shadow: var(--sombra); }
   }
 
-  /* Anexos: a prova de cada produto */
-  .anexo { border-bottom: 2px solid var(--tinta); padding: 22px 0 30px; display: grid; gap: 18px; }
-  @media (min-width: 960px) { .anexo { grid-template-columns: 96px minmax(0, 1fr) 320px; gap: 0; } .anexo > .rotulo { padding: 4px 14px; } .anexo > .texto-anexo { padding: 4px 14px 0 28px; } }
-  .rotulo { font-family: var(--estreita); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.86rem; color: var(--tinta-2); }
-  .anexo figure { margin: 0; }
-  .foto { border: 2px solid var(--tinta); }
-  .legenda { font-size: 0.88rem; color: var(--tinta-2); margin-top: 8px; }
-  .texto-anexo p { font-size: 1rem; color: var(--tinta-2); max-width: 46ch; }
-  .texto-anexo p + p { margin-top: 12px; }
-  .texto-anexo .botao { margin-top: 18px; }
+  /* Fatos */
+  .fatos { margin-top: 96px; border-top: 1px solid var(--fio); border-bottom: 1px solid var(--fio); }
+  .fatos ul { display: grid; grid-template-columns: 1fr 1fr; padding: 6px 0; }
+  @media (min-width: 900px) { .fatos ul { grid-template-columns: repeat(4, 1fr); } }
+  .fatos li { padding: 26px 20px 26px 0; }
+  .fatos li + li { padding-left: 20px; border-left: 1px solid var(--fio); }
+  .fatos li:nth-child(3) { border-left: 0; padding-left: 0; }
+  @media (max-width: 899px) { .fatos li:nth-child(n+3) { border-top: 1px solid var(--fio); } }
+  @media (min-width: 900px) { .fatos li:nth-child(3) { border-left: 1px solid var(--fio); padding-left: 20px; } }
+  .fatos b { display: block; font-weight: 600; font-size: 1.02rem; letter-spacing: -0.01em; }
+  .fatos span { display: block; margin-top: 4px; font-size: 0.92rem; color: var(--tinta-2); line-height: 1.45; }
 
-  /* TV de exemplo do ÁgilCast */
-  .tv { background: var(--tinta); padding: 12px; }
-  .tv-tela { container-type: inline-size; aspect-ratio: 16 / 9; display: grid; grid-template-columns: 1.3fr 1fr; background: var(--azul); color: #fff; overflow: hidden; }
-  .tv-ofertas { padding: 4.4cqw 3.6cqw; display: flex; flex-direction: column; justify-content: center; gap: 1.8cqw; }
-  .tv-tit { font-family: var(--estreita); font-weight: 700; text-transform: uppercase; font-size: 4.8cqw; line-height: 1; }
-  .tv-item { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5cqw; border-bottom: 0.3cqw dotted rgba(255,255,255,0.7); padding-bottom: 1cqw; font-size: 2.7cqw; font-weight: 600; }
-  .tv-item b { font-family: var(--estreita); font-size: 1.5em; font-weight: 700; white-space: nowrap; }
-  .tv-lado { background: var(--amarelo); color: var(--tinta); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4cqw; gap: 1cqw; }
-  .tv-lado .peq { font-family: var(--estreita); font-weight: 700; text-transform: uppercase; font-size: 2.8cqw; letter-spacing: 0.04em; }
-  .tv-lado .grande { font-family: var(--estreita); font-weight: 700; font-size: 11cqw; line-height: 0.95; }
-  .tv-pe { width: 28%; height: 12px; margin: 0 auto; background: var(--tinta); }
+  /* Seções */
+  .secao { padding: 120px 0 0; }
+  .titulo { font-weight: 600; font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.08; letter-spacing: -0.03em; max-width: 20ch; text-wrap: balance; }
+  .intro { margin-top: 16px; max-width: 58ch; color: var(--tinta-2); font-size: 1.08rem; }
 
-  /* Condições gerais */
-  .secao { padding: 64px 0 0; }
-  .titulo-secao { font-family: var(--estreita); font-weight: 700; text-transform: uppercase; font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.05; letter-spacing: 0.005em; padding-bottom: 12px; border-bottom: 6px solid var(--tinta); }
-  .condicoes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; }
-  @media (min-width: 760px) { .condicoes { grid-template-columns: 1fr 1fr; column-gap: 40px; } }
-  .condicoes li { padding: 18px 0; border-bottom: 1px solid var(--fio); }
-  .condicoes b { display: block; font-family: var(--estreita); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: 1.1rem; margin-bottom: 4px; }
-  .condicoes span { color: var(--tinta-2); }
+  /* Produtos */
+  .produto { margin-top: 64px; display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 980px) { .produto { grid-template-columns: 0.9fr 1.1fr; gap: 64px; } .produto.inverte .produto-texto { order: 2; } }
+  .produto + .produto { margin-top: 96px; }
+  .produto-nome { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1.7rem; letter-spacing: -0.025em; line-height: 1.1; }
+  .ponto { width: 14px; height: 14px; border-radius: 4px; background: var(--verde); flex-shrink: 0; }
+  .ac-simbolo { width: 34px; height: 34px; flex-shrink: 0; }
+  .ac-nome b { color: var(--azul); font-weight: 700; }
+  .ac-nome i { font-style: normal; font-weight: 400; color: #334155; }
+  .produto-frase { margin-top: 14px; font-size: 1.14rem; color: var(--tinta-2); max-width: 44ch; line-height: 1.5; }
+  .situacao { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 5px 12px 5px 10px; border-radius: 999px; background: var(--verde-claro); color: #0F5E2C; font-size: 0.86rem; font-weight: 500; }
+  .situacao::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--verde); }
+  .recursos { margin-top: 28px; display: grid; gap: 14px; }
+  .recursos li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-size: 0.99rem; color: var(--tinta-2); line-height: 1.5; }
+  .recursos li b { color: var(--tinta); font-weight: 600; }
+  .recursos svg { width: 20px; height: 20px; margin-top: 2px; }
+  .verde svg { color: var(--verde); }
+  .azul svg { color: var(--azul); }
+  .produto-texto .botao { margin-top: 30px; }
+  .vitrine { border-radius: 20px; padding: clamp(18px, 3.4vw, 40px); }
+  .vitrine-verde { background: var(--verde-claro); }
+  .vitrine-azul { background: var(--azul-claro); }
+  .vitrine img { border-radius: 10px; box-shadow: var(--sombra); }
+  .vitrine figcaption { margin-top: 14px; font-size: 0.86rem; color: var(--tinta-2); }
 
-  /* Dados do fornecedor */
-  .fornecedor { display: grid; gap: 28px; padding-top: 26px; }
-  @media (min-width: 900px) { .fornecedor { grid-template-columns: 1.1fr 1fr; gap: 48px; } }
-  .fornecedor p { font-size: 1.05rem; color: var(--tinta-2); max-width: 54ch; }
-  .fornecedor p + p { margin-top: 14px; }
-  .dados { border: 2px solid var(--tinta); margin: 0; }
-  .dados div { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 12px 14px; border-top: 1px solid var(--fio); }
-  @media (min-width: 520px) { .dados div { grid-template-columns: 150px 1fr; gap: 16px; } }
+  /* TV de exemplo */
+  .tv { background: var(--tinta); border-radius: 12px; padding: 10px; box-shadow: var(--sombra); }
+  .tv-tela { container-type: inline-size; aspect-ratio: 16 / 9; display: grid; grid-template-columns: 1.35fr 1fr; border-radius: 4px; overflow: hidden; background: var(--azul); color: #fff; }
+  .tv-ofertas { padding: 5cqw 4cqw; display: flex; flex-direction: column; justify-content: center; gap: 2cqw; }
+  .tv-tit { font-weight: 700; font-size: 4.6cqw; line-height: 1; letter-spacing: -0.02em; }
+  .tv-item { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5cqw; border-bottom: 0.25cqw solid rgba(255,255,255,0.28); padding-bottom: 1.2cqw; font-size: 2.6cqw; font-weight: 500; }
+  .tv-item b { font-size: 1.45em; font-weight: 700; white-space: nowrap; }
+  .tv-lado { background: #fff; color: var(--tinta); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.8cqw; padding: 4cqw; }
+  .tv-lado .peq { font-size: 2.5cqw; font-weight: 600; color: var(--azul); text-transform: uppercase; letter-spacing: 0.06em; }
+  .tv-lado .grande { font-size: 10.5cqw; font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
+  .tv-pe { width: 26%; height: 10px; margin: 0 auto; background: #2A2E37; border-radius: 0 0 6px 6px; }
+
+  /* Como trabalhamos */
+  .passos { margin: 56px 0 0; padding: 0; list-style: none; display: grid; gap: 0; counter-reset: passo; }
+  @media (min-width: 900px) { .passos { grid-template-columns: repeat(4, 1fr); } }
+  .passos li { position: relative; padding: 26px 0 26px 56px; border-top: 1px solid var(--fio); }
+  @media (min-width: 900px) { .passos li { padding: 28px 28px 0 0; border-top: 0; } .passos li::after { content: ""; position: absolute; top: 15px; left: 44px; right: 12px; height: 1px; background: var(--fio); } .passos li:last-child::after { display: none; } }
+  .passos li::before { counter-increment: passo; content: counter(passo); position: absolute; left: 0; top: 24px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid #CFD0CC; display: grid; place-items: center; font-size: 0.9rem; font-weight: 600; background: #fff; }
+  @media (min-width: 900px) { .passos li::before { top: 0; } .passos li { padding-top: 56px; } }
+  .passos b { display: block; font-weight: 600; font-size: 1.08rem; letter-spacing: -0.01em; }
+  .passos span { display: block; margin-top: 6px; color: var(--tinta-2); font-size: 0.97rem; line-height: 1.5; }
+
+  /* Parceiros */
+  .parceiros { display: grid; gap: 40px; }
+  @media (min-width: 900px) { .parceiros { grid-template-columns: 1fr 1fr; gap: 72px; } }
+  .lista-linhas li { padding: 22px 0; border-top: 1px solid var(--fio); }
+  .lista-linhas li:last-child { border-bottom: 1px solid var(--fio); }
+  .lista-linhas b { display: block; font-weight: 600; font-size: 1.06rem; letter-spacing: -0.01em; }
+  .lista-linhas span { display: block; margin-top: 4px; color: var(--tinta-2); font-size: 0.97rem; }
+  .parceiros .botao { margin-top: 28px; }
+
+  /* Empresa */
+  .empresa { display: grid; gap: 40px; }
+  @media (min-width: 900px) { .empresa { grid-template-columns: 1fr 1fr; gap: 72px; } }
+  .empresa .intro + .intro { margin-top: 14px; }
+  .dados { background: var(--fundo-2); border-radius: var(--raio); padding: 8px 24px; }
+  .dados div { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 16px 0; border-top: 1px solid var(--fio); }
   .dados div:first-child { border-top: 0; }
-  .dados dt { font-family: var(--estreita); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.9rem; color: var(--tinta-2); margin: 0; }
-  .dados dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+  @media (min-width: 520px) { .dados div { grid-template-columns: 130px 1fr; gap: 16px; } }
+  .dados dt { color: var(--tinta-3); font-size: 0.92rem; }
+  .dados dd { font-weight: 500; overflow-wrap: anywhere; }
 
-  /* Fechamento */
-  .fechamento { margin-top: 72px; background: var(--tinta); color: #fff; }
-  .fechamento .folha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; padding-top: 40px; padding-bottom: 40px; }
-  .fechamento h2 { font-family: var(--estreita); font-weight: 700; text-transform: uppercase; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1; max-width: 20ch; }
-  .fechamento p { margin-top: 10px; color: #C9CED6; max-width: 52ch; }
-  .fechamento .botao-amarelo { border-color: var(--amarelo); }
-  .fechamento .botao-amarelo:hover { background: #fff; color: var(--tinta); border-color: #fff; }
-  .rodape { background: var(--tinta); color: #AEB4BD; border-top: 1px solid #2C333D; font-size: 0.86rem; }
-  .rodape .folha { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding-top: 18px; padding-bottom: 26px; }
-  @media (max-width: 480px) {
-    .botao-grande { width: 100%; white-space: normal; }
-    .timbre { padding: 20px 0 18px; }
-    .timbre .folha { gap: 14px; }
-    .nome { font-size: 2.35rem; }
-    .ficha div:not(:first-child) { display: none; }
-    .barra .botao { padding: 7px 12px; font-size: 0.92rem; }
-    .barra nav { -webkit-mask-image: linear-gradient(to right, #000 80%, transparent); mask-image: linear-gradient(to right, #000 80%, transparent); padding-right: 18px; }
-    .abertura { padding: 26px 0 22px; }
-    .abertura p { font-size: 1rem; margin-top: 12px; }
-    .faixa-pedido span { display: none; }
-    .faixa-pedido .folha { padding-top: 14px; padding-bottom: 14px; gap: 10px; }
+  /* Conversa */
+  .conversa { margin-top: 120px; }
+  .escuro { background: var(--tinta); color: #fff; border-radius: 22px; padding: clamp(36px, 6vw, 72px); display: grid; gap: 28px; align-items: end; }
+  @media (min-width: 900px) { .escuro { grid-template-columns: 1.3fr auto; } }
+  .escuro h2 { font-weight: 600; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.05; letter-spacing: -0.03em; max-width: 16ch; text-wrap: balance; }
+  .escuro p { margin-top: 16px; color: #B8BCC6; max-width: 48ch; font-size: 1.06rem; }
+  .escuro .acoes { margin-top: 0; }
+  .escuro .botao-cheio { background: #fff; color: var(--tinta); }
+  .escuro .botao-cheio:hover { background: #E7E8EA; }
+  .escuro .botao-linha { background: transparent; color: #fff; border-color: #3A3F4A; }
+  .escuro .botao-linha:hover { border-color: #fff; }
+
+  .rodape { margin-top: 56px; padding: 28px 0 40px; border-top: 1px solid var(--fio); font-size: 0.88rem; color: var(--tinta-3); }
+  .rodape .folha { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+  @media (max-width: 520px) { .acoes .botao { flex: 1 1 100%; } }
+  @media (max-width: 599px) {
+    .fatos ul { grid-template-columns: 1fr; }
+    .fatos li, .fatos li + li, .fatos li:nth-child(3) { padding: 18px 0; border-left: 0; }
+    .fatos li + li { border-top: 1px solid var(--fio); }
   }
 </style>
 </head>
 <body>
 
-<header class="timbre">
+<header class="topo" id="topo">
   <div class="folha">
-    <div>
-      <p class="nome"><span>GKS Soluções</span><span>Digitais</span></p>
-      <p class="ramo">Sistemas para mercados, atacarejos e lojas do interior. Belo Horizonte, MG.</p>
-    </div>
-    <dl class="ficha" aria-label="Sobre esta tabela">
-      <div><dt>Tabela de sistemas</dt><dd>Dez. 2026</dd></div>
-      <div><dt>Para</dt><dd>Mercados e atacarejos</dd></div>
-      <div><dt>Preços</dt><dd>Sob consulta</dd></div>
-      <div><dt>Pedidos</dt><dd><a href="https://wa.me/5598984437258?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20GKS" rel="noopener">(98) 98443-7258</a></dd></div>
-    </dl>
+    <a class="marca" href="#" aria-label="GKS Soluções Digitais, início"><span class="marca-g" aria-hidden="true">G</span><span class="marca-nome">GKS <span>Soluções Digitais</span></span></a>
+    <nav aria-label="Seções">
+      <a href="#produtos">Produtos</a>
+      <a href="#como-trabalhamos">Como trabalhamos</a>
+      <a href="#parceiros">Parceiros</a>
+      <a href="#empresa">Empresa</a>
+    </nav>
+    <a class="botao botao-cheio botao-pequeno" href="https://wa.me/5598984437258?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20GKS" rel="noopener">Fale conosco</a>
   </div>
 </header>
-
-<div class="barra">
-  <div class="folha">
-    <nav aria-label="Seções">
-      <a href="#mercado-agil">Mercado Ágil</a>
-      <a href="#agilcast">ÁgilCast</a>
-      <a href="#parceiros">Parceiros</a>
-      <a href="#condicoes">Condições</a>
-      <a href="#fornecedor">Fornecedor</a>
-    </nav>
-    <a class="botao botao-amarelo pedido-curto" href="https://wa.me/5598984437258?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20GKS" rel="noopener">Fazer pedido</a>
-  </div>
-</div>
 
 <main>
 
 <section class="abertura">
   <div class="folha">
-    <h1>Sistemas para o comércio que <span class="marca-texto">não pode parar.</span></h1>
-    <p>Do caixa ao financeiro, das notas fiscais às TVs de ofertas. Programas feitos para a loja do interior: continuam funcionando quando a internet cai, com suporte de perto.</p>
+    <h1>Software para o varejo que <span>não pode parar.</span></h1>
+    <p class="linha-apoio">A GKS cria sistemas para mercados, atacarejos e lojas do interior: gestão, frente de caixa e as TVs de ofertas da loja. Tudo continua funcionando quando a internet cai.</p>
+    <div class="acoes">
+      <a id="whatsapp" class="botao botao-cheio" href="https://wa.me/5598984437258?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20GKS" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Conversar no WhatsApp</a>
+      <a class="botao botao-linha" href="#produtos">Ver os produtos<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <figure class="palco">
+      <div class="tela-caixa"><img src="img/caixa-mercado-agil.jpg" width="1600" height="900" alt="Tela de venda do caixa do Mercado Ágil, com os itens da venda, o total e as teclas de atalho" fetchpriority="high"></div>
+      <div class="tv-flutuante" aria-hidden="true">
+        <div class="tv-tela">
+          <div class="tv-ofertas">
+            <div class="tv-tit">Ofertas do açougue</div>
+            <div class="tv-item">Alcatra (kg) <b>R$ 39,90</b></div>
+            <div class="tv-item">Frango inteiro (kg) <b>R$ 11,49</b></div>
+            <div class="tv-item">Linguiça toscana (kg) <b>R$ 19,90</b></div>
+          </div>
+          <div class="tv-lado"><div class="peq">Só hoje</div><div class="grande">-20%</div><div class="peq">Carne moída</div></div>
+        </div>
+        <span class="amostra">ÁgilCast · preços de exemplo</span>
+      </div>
+      <figcaption>Caixa do Mercado Ágil e uma TV com o ÁgilCast. Dados e preços de exemplo.</figcaption>
+    </figure>
+  </div>
+
+  <div class="folha">
+    <div class="fatos">
+      <ul>
+        <li><b>Vende sem internet</b><span>O caixa continua vendendo e tudo sobe depois.</span></li>
+        <li><b>NFC-e e NF-e</b><span>Notas emitidas pelo próprio sistema, com contingência.</span></li>
+        <li><b>Instalado na loja</b><span>Servidor no escritório, sem depender da nuvem para vender.</span></li>
+        <li><b>Suporte de perto</b><span>Atendimento pelo WhatsApp, com quem conhece a rotina.</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<div class="faixa-pedido">
+<section id="produtos" class="secao" aria-labelledby="t-produtos">
   <div class="folha">
-    <p><strong>Pedidos pelo WhatsApp</strong><span>Conte como a sua loja funciona. A gente mostra o sistema funcionando.</span></p>
-    <a id="pedido" class="botao botao-tinta botao-grande" href="https://wa.me/5598984437258?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20GKS" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Chamar no WhatsApp</a>
-  </div>
-</div>
+    <h2 id="t-produtos" class="titulo">Dois produtos, pensados para a loja do interior.</h2>
+    <p class="intro">Cada um resolve um problema do dia a dia e pode ser usado sozinho ou junto com o outro.</p>
 
-<div class="folha tabela">
-  <div class="cabecalho-tabela" aria-hidden="true"><div>Cód.</div><div>Descrição</div><div>Onde</div></div>
-
-  <section id="mercado-agil" aria-labelledby="t-ma">
-    <div class="banda banda-verde">
-      <h2 id="t-ma">Mercado Ágil <small>Gestão e frente de caixa</small></h2>
-      <span class="situacao">Em implantação no primeiro cliente</span>
-    </div>
-    <ul class="itens">
-      <li class="item"><span class="cod">MA-01</span><div class="meio"><p class="desc"><b>Caixa que vende sem internet</b><span class="pontos"></span></p><p class="detalhe">As mesmas teclas que o operador já conhece. Se a internet cair, a venda continua e tudo sobe depois.</p></div><span class="onde">Caixa</span></li>
-      <li class="item"><span class="cod">MA-02</span><div class="meio"><p class="desc"><b>NFC-e e NF-e</b><span class="pontos"></span></p><p class="detalhe">NFC-e nos caixas, com contingência, e NF-e a partir do orçamento.</p></div><span class="onde">Caixa e escritório</span></li>
-      <li class="item"><span class="cod">MA-03</span><div class="meio"><p class="desc"><b>Estoque e entrada de notas</b><span class="pontos"></span></p><p class="detalhe">Entrada pelo XML da nota, etiquetas de gôndola e envio para a balança.</p></div><span class="onde">Escritório</span></li>
-      <li class="item"><span class="cod">MA-04</span><div class="meio"><p class="desc"><b>Financeiro da loja</b><span class="pontos"></span></p><p class="detalhe">Crediário, contas a pagar e a receber, conferência de caixa e o resultado do mês.</p></div><span class="onde">Escritório</span></li>
-      <li class="item"><span class="cod">MA-05</span><div class="meio"><p class="desc"><b>Promoções e atacado</b><span class="pontos"></span></p><p class="detalhe">Tabela de promoção com limite por venda, preço de atacado e relatórios de vendas.</p></div><span class="onde">Caixa e escritório</span></li>
-      <li class="item"><span class="cod">MA-06</span><div class="meio"><p class="desc"><b>Cópia de segurança e atualização</b><span class="pontos"></span></p><p class="detalhe">Backup todo dia e correções que chegam sozinhas, sem parar a loja.</p></div><span class="onde">Servidor da loja</span></li>
-    </ul>
-    <div class="anexo">
-      <span class="rotulo">Anexo</span>
-      <figure>
-        <img class="foto" src="img/caixa-mercado-agil.jpg" width="1600" height="900" alt="Tela de venda do caixa do Mercado Ágil, com os itens da venda, o total e as teclas de atalho" loading="lazy">
-        <figcaption class="legenda">Tela de venda do caixa. Dados de exemplo.</figcaption>
-      </figure>
-      <div class="texto-anexo">
-        <p>A tela foi desenhada no jeito do caixa que a loja já usa: as mesmas teclas, o mesmo menu numerado, as coisas no mesmo lugar. Quem é do caixa não precisa reaprender.</p>
-        <p>Na implantação, os cadastros do sistema antigo vêm junto: produtos, clientes, fornecedores e estoque.</p>
+    <article class="produto" aria-labelledby="t-ma">
+      <div class="produto-texto">
+        <h3 id="t-ma" class="produto-nome"><span class="ponto" aria-hidden="true"></span>Mercado Ágil</h3>
+        <p class="produto-frase">Gestão e frente de caixa para mercados e atacarejos, do caixa ao financeiro.</p>
+        <span class="situacao">Em implantação no primeiro cliente</span>
+        <ul class="recursos verde">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Caixa com as teclas que o operador já conhece.</b> Mesmo menu numerado, as coisas no mesmo lugar.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Estoque e entrada de notas</b> pelo XML, etiquetas de gôndola e envio para a balança.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Financeiro da loja:</b> crediário, contas a pagar e a receber, conferência de caixa e o resultado do mês.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Promoções e atacado,</b> com limite por venda, e relatórios de vendas.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Backup todo dia e atualização automática,</b> sem parar a loja. Os cadastros do sistema antigo vêm junto na implantação.</span></li>
+        </ul>
+        <a class="botao botao-linha" href="https://wa.me/5598984437258?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Mercado%20%C3%81gil" rel="noopener">Quero ver o Mercado Ágil<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-    </div>
-  </section>
+      <figure class="vitrine vitrine-verde">
+        <img src="img/caixa-menu.jpg" width="1600" height="900" alt="Menu de Operações do caixa do Mercado Ágil, com as opções numeradas de 1 a 18" loading="lazy">
+        <figcaption>Menu de Operações do caixa, com as opções numeradas. Dados de exemplo.</figcaption>
+      </figure>
+    </article>
 
-  <section id="agilcast" aria-labelledby="t-ac">
-    <div class="banda banda-azul">
-      <h2 id="t-ac"><span class="wordmark-ac"><b>Ágil</b><i>Cast</i></span> <small>Mídia indoor: as TVs da loja</small></h2>
-    </div>
-    <ul class="itens">
-      <li class="item"><span class="cod">AC-01</span><div class="meio"><p class="desc"><b>Ofertas e preços na TV</b><span class="pontos"></span></p><p class="detalhe">As TVs da loja mostrando ofertas, preços e anúncios, sem montar arte toda manhã.</p></div><span class="onde">TV</span></li>
-      <li class="item"><span class="cod">AC-02</span><div class="meio"><p class="desc"><b>Smart TV ou TV Stick comum</b><span class="pontos"></span></p><p class="detalhe">Funciona no navegador da Smart TV ou num TV Stick Android ligado na TV.</p></div><span class="onde">TV</span></li>
-      <li class="item"><span class="cod">AC-03</span><div class="meio"><p class="desc"><b>Passa mesmo sem internet</b><span class="pontos"></span></p><p class="detalhe">A programação fica guardada no aparelho. Sem tela preta quando o Wi-Fi cai.</p></div><span class="onde">TV</span></li>
-      <li class="item"><span class="cod">AC-04</span><div class="meio"><p class="desc"><b>Uma programação por setor</b><span class="pontos"></span></p><p class="detalhe">Açougue, hortifrúti, padaria e caixas, cada TV com o que interessa ali.</p></div><span class="onde">Painel</span></li>
-      <li class="item"><span class="cod">AC-05</span><div class="meio"><p class="desc"><b>Painel de qualquer lugar</b><span class="pontos"></span></p><p class="detalhe">Troca as ofertas pelo computador ou pelo celular, de dentro ou de fora da loja.</p></div><span class="onde">Celular e computador</span></li>
-      <li class="item"><span class="cod">AC-06</span><div class="meio"><p class="desc"><b>Anúncios de parceiros</b><span class="pontos"></span></p><p class="detalhe">Espaço para anunciantes, com relatório do que foi exibido. Serve também para academias, clínicas e farmácias.</p></div><span class="onde">TV e painel</span></li>
-    </ul>
-    <div class="anexo">
-      <span class="rotulo">Anexo</span>
-      <figure>
+    <article class="produto inverte" aria-labelledby="t-ac">
+      <div class="produto-texto">
+        <h3 id="t-ac" class="produto-nome ac-nome">
+          <svg class="ac-simbolo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="ac-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0066FF"/><stop offset="1" stop-color="#00C2FF"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#ac-g)"/><path d="M13 12.5v15l11-7.5z" fill="#fff"/><path d="M27 15.5a7 7 0 0 1 0 9M30.5 12.5a11.5 11.5 0 0 1 0 15" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          <span><b>Ágil</b><i>Cast</i></span>
+        </h3>
+        <p class="produto-frase">Mídia indoor: as TVs da loja mostrando ofertas, preços e anúncios, sem montar arte toda manhã.</p>
+        <ul class="recursos azul">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Smart TV ou TV Stick comum.</b> Funciona no navegador da TV ou num aparelho Android ligado nela.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Passa mesmo sem internet.</b> A programação fica guardada no aparelho.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Uma programação por setor:</b> açougue, hortifrúti, padaria e caixas.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Painel de qualquer lugar,</b> pelo computador ou pelo celular.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Anúncios de parceiros,</b> com relatório do que foi exibido. Serve também para academias, clínicas e farmácias.</span></li>
+        </ul>
+        <a class="botao botao-linha" href="https://agilcast.vercel.app/" rel="noopener">Conhecer o ÁgilCast<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <figure class="vitrine vitrine-azul">
         <div class="tv" role="img" aria-label="Exemplo de TV do açougue com o ÁgilCast: alcatra, frango inteiro e linguiça toscana com preço por quilo, e 20% de desconto na carne moída só hoje">
           <div class="tv-tela">
             <div class="tv-ofertas">
@@ -300,75 +308,88 @@
           </div>
         </div>
         <div class="tv-pe"></div>
-        <figcaption class="legenda">Exemplo de programação numa TV do açougue. Preços de exemplo.</figcaption>
+        <figcaption>Programação de exemplo numa TV do açougue. Preços de exemplo.</figcaption>
       </figure>
-      <div class="texto-anexo">
-        <p>O ÁgilCast trabalha sozinho ou junto com o Mercado Ágil. A loja liga a TV no aparelho, escolhe o setor e a programação começa a passar.</p>
-        <a class="botao botao-tinta" href="https://agilcast.vercel.app/" rel="noopener">Conhecer o ÁgilCast<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </div>
-  </section>
+    </article>
+  </div>
+</section>
 
-  <section id="parceiros" aria-labelledby="t-pa">
-    <div class="banda banda-tinta">
-      <h2 id="t-pa">Parceiros <small>Representantes e empresas</small></h2>
-    </div>
-    <ul class="itens">
-      <li class="item"><span class="cod">PA-01</span><div class="meio"><p class="desc"><b>Representantes</b><span class="pontos"></span></p><p class="detalhe">Quer vender e dar suporte aos nossos sistemas na sua região? Fale com a gente.</p></div><span class="onde">Na sua cidade</span></li>
-      <li class="item"><span class="cod">PA-02</span><div class="meio"><p class="desc"><b>Sistemas sob encomenda e integrações</b><span class="pontos"></span></p><p class="detalhe">Desenvolvimento de programas do jeito da sua empresa e ligação com outros sistemas.</p></div><span class="onde">Sob medida</span></li>
-      <li class="item"><span class="cod">PA-03</span><div class="meio"><p class="desc"><b>Consultoria em tecnologia</b><span class="pontos"></span></p><p class="detalhe">Ajuda para escolher, organizar e manter a tecnologia do negócio.</p></div><span class="onde">Sob medida</span></li>
-    </ul>
-  </section>
-</div>
-
-<section id="condicoes" class="secao" aria-labelledby="t-co">
+<section id="como-trabalhamos" class="secao" aria-labelledby="t-como">
   <div class="folha">
-    <h2 id="t-co" class="titulo-secao">Condições gerais</h2>
-    <ul class="condicoes">
-      <li><b>Instalado na loja</b><span>O sistema fica no computador da própria loja. A venda não depende da internet.</span></li>
-      <li><b>Implantação acompanhada</b><span>A gente traz os dados do sistema antigo e acompanha a troca até a loja ficar segura.</span></li>
-      <li><b>Sempre atualizado</b><span>As correções chegam sozinhas, com cópia de segurança antes. O caixa só atualiza quando está parado.</span></li>
-      <li><b>Suporte de perto</b><span>Atendimento pelo WhatsApp, com quem conhece a rotina da loja.</span></li>
+    <h2 id="t-como" class="titulo">Do primeiro contato ao dia a dia da loja.</h2>
+    <ol class="passos">
+      <li><b>Conversa</b><span>Você conta como a loja funciona hoje e o que mais dá trabalho.</span></li>
+      <li><b>Demonstração</b><span>Mostramos o sistema funcionando, com a rotina da sua loja.</span></li>
+      <li><b>Implantação</b><span>Trazemos os dados do sistema antigo e acompanhamos a troca de perto.</span></li>
+      <li><b>Suporte e melhorias</b><span>Atendimento pelo WhatsApp e atualizações que chegam sozinhas.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="parceiros" class="secao" aria-labelledby="t-parceiros">
+  <div class="folha parceiros">
+    <div>
+      <h2 id="t-parceiros" class="titulo">Para representantes e empresas parceiras.</h2>
+      <p class="intro">Trabalhamos com quem vende e atende na sua região, e com empresas que precisam ligar sistemas.</p>
+      <a class="botao botao-cheio" href="https://wa.me/5598984437258?text=Ol%C3%A1%2C%20quero%20falar%20sobre%20parceria%20com%20a%20GKS" rel="noopener">Falar sobre parceria</a>
+    </div>
+    <ul class="lista-linhas">
+      <li><b>Representantes</b><span>Venda e dê suporte aos nossos sistemas na sua cidade.</span></li>
+      <li><b>Integrações</b><span>Ligação com outros sistemas e serviços que a loja já usa.</span></li>
+      <li><b>Sistemas sob encomenda</b><span>Programas feitos do jeito da sua empresa.</span></li>
+      <li><b>Consultoria em tecnologia</b><span>Ajuda para escolher, organizar e manter a tecnologia do negócio.</span></li>
     </ul>
   </div>
 </section>
 
-<section id="fornecedor" class="secao" aria-labelledby="t-fo">
+<section id="empresa" class="secao" aria-labelledby="t-empresa">
+  <div class="folha empresa">
+    <div>
+      <h2 id="t-empresa" class="titulo">Sobre a GKS.</h2>
+      <p class="intro">A GKS Soluções Digitais desenvolve e licencia programas de computador para o comércio. Os sistemas são escritos do zero, no Brasil, lado a lado com quem usa todos os dias.</p>
+      <p class="intro">Cada tela nasce do jeito que a loja já trabalha e melhora por dentro.</p>
+    </div>
+    <dl class="dados">
+      <div><dt>Razão social</dt><dd>GKS Soluções Digitais Ltda</dd></div>
+      <div><dt>CNPJ</dt><dd>54.732.472/0001-68</dd></div>
+      <div><dt>Sede</dt><dd>Belo Horizonte, MG</dd></div>
+      <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5598984437258?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20GKS" rel="noopener">(98) 98443-7258</a></dd></div>
+      <div><dt>E-mail</dt><dd><a href="mailto:geankassiosilva@gmail.com">geankassiosilva@gmail.com</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="conversa" aria-labelledby="t-conversa">
   <div class="folha">
-    <h2 id="t-fo" class="titulo-secao">Dados do fornecedor</h2>
-    <div class="fornecedor">
+    <div class="escuro">
       <div>
-        <p>A GKS Soluções Digitais desenvolve e licencia programas de computador para o comércio. Os sistemas são escritos do zero, no Brasil, lado a lado com quem usa todos os dias.</p>
-        <p>Cada tela nasce do jeito que a loja já trabalha e melhora por dentro.</p>
+        <h2 id="t-conversa">Vamos conversar sobre a sua loja?</h2>
+        <p>Mande uma mensagem contando como a loja funciona hoje. A gente responde e marca uma demonstração.</p>
       </div>
-      <dl class="dados">
-        <div><dt>Razão social</dt><dd>GKS Soluções Digitais Ltda</dd></div>
-        <div><dt>CNPJ</dt><dd>54.732.472/0001-68</dd></div>
-        <div><dt>Sede</dt><dd>Belo Horizonte, MG</dd></div>
-        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5598984437258?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20GKS" rel="noopener">(98) 98443-7258</a></dd></div>
-        <div><dt>E-mail</dt><dd><a href="mailto:geankassiosilva@gmail.com">geankassiosilva@gmail.com</a></dd></div>
-      </dl>
+      <div class="acoes">
+        <a class="botao botao-cheio" href="https://wa.me/5598984437258?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20GKS" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Conversar no WhatsApp</a>
+        <a class="botao botao-linha" href="mailto:geankassiosilva@gmail.com">Mandar e-mail</a>
+      </div>
     </div>
   </div>
 </section>
 
 </main>
 
-<section class="fechamento faixa-tinta" aria-labelledby="t-fe">
-  <div class="folha">
-    <div>
-      <h2 id="t-fe">Faça o seu pedido</h2>
-      <p>Mande uma mensagem contando como a loja funciona hoje e o que mais dá trabalho.</p>
-    </div>
-    <a class="botao botao-amarelo botao-grande" href="https://wa.me/5598984437258?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20GKS" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Chamar no WhatsApp</a>
-  </div>
-</section>
 <footer class="rodape">
   <div class="folha">
-    <span>Tabela informativa, sem preços. Valores sob consulta pelo WhatsApp.</span>
-    <span>© 2026 GKS Soluções Digitais Ltda · CNPJ 54.732.472/0001-68 · Mercado Ágil e ÁgilCast são produtos da GKS.</span>
+    <span>© 2026 GKS Soluções Digitais Ltda · CNPJ 54.732.472/0001-68 · Belo Horizonte, MG</span>
+    <span>Mercado Ágil e ÁgilCast são produtos da GKS.</span>
   </div>
 </footer>
 
+<script>
+  (function () {
+    var topo = document.getElementById('topo');
+    function marcar() { topo.classList.toggle('rolou', window.scrollY > 8); }
+    marcar();
+    window.addEventListener('scroll', marcar, { passive: true });
+  })();
+</script>
 </body>
 </html>

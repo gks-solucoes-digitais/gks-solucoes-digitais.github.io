@@ -12,16 +12,16 @@ Audience: market and atacarejo owners of the interior, and partners (Stone, repr
 
 ## Direction contract
 
-THESIS: The site is the distributor's price list the owner already gets on WhatsApp, rewritten as a catalog of software. It refuses the SaaS landing (gradient hero, feature cards, laptop mockup).
+Replaced 02/12/2026. The first direction (distributor price list) was published and rejected by the user: it read as a costume, a price list without prices, and did not look like a software company. The user asked for a sober software-company site, the way a 2026 product company presents itself.
 
-OWN-WORLD: White price-list paper, near-black ink, solid category bands. Exactly three colours, each with one job: green bands for Mercado Ágil, blue bands for ÁgilCast, highlighter yellow for the order action and the active row. Condensed grotesk caps for bands and headers, tabular numerals, dotted leaders, hairline row rules on a strict row unit.
+THESIS: A calm, confident software company. The products are the proof; the real register screenshots carry the page. Refuses the price-list costume, eyebrow labels, icon-card grids and gradient text.
 
-STORY: The visitor sees a supplier letterhead, reads two product sections as line items, understands each item and where it runs (caixa, escritório, TV, celular), checks the supplier's data (legal name, CNPJ) and orders the conversation on WhatsApp.
+OWN-WORLD: White paper, near-black ink, warm grays; the company itself is ink-only. Each product brings its own colour only inside its own section (Mercado Ágil green #15803D, ÁgilCast blue #0066FF with its play mark). Geist, self-hosted, one family. Screenshot frames rounded 14px with one soft offset shadow, never border plus shadow.
 
-FIRST VIEWPORT: Letterhead across the top: company name huge in condensed caps at left, the list's meta block at right (what it is, for whom, validity). Under it the headline with the highlighter stroke on its last words, then the yellow order strip with the WhatsApp action, then the table header row and the first green category band already visible.
+STORY: The visitor meets the company and its promise, sees the two products with real screens, learns how the work goes (the order matters, so steps are numbered), finds the partner path and the company's data, and starts a WhatsApp conversation.
 
-FORM: Wholesale distributor price list, candidate 7 of 7 on my ordered list; seed:375547d06075b71a. Raised by Bauhaus foundation workshop (colour rationed strictly by role), azulejo station hall (every row and block snaps to whole row units), sapeur portrait plate (exactly three coordinated colours, nothing else).
+FIRST VIEWPORT: Wordmark and nav with the WhatsApp button; headline and supporting line; primary WhatsApp button; the register screenshot already showing below.
 
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+SIGNATURE: The hero screenshot settles into place once on load (translate and shadow, exponential ease-out, visible by default).
 
-Signature interaction: the highlighter. It sweeps once across the headline's last words on load; hovering or focusing a line item marks that row in the same yellow. Motion grammar: one stroke, exponential ease-out, content visible by default.
+FINISH: unreviewed and undocumented is unfinished; this build ends with a review, DESIGN.md and the published page.

@@ -1,43 +1,42 @@
 # Design
 
-O site da GKS é uma **tabela de preços de distribuidor** reescrita como catálogo de sistemas: a folha que o dono de mercado recebe no WhatsApp, com timbre do fornecedor, faixas coloridas por categoria, código, descrição com pontilhado e a coluna "Onde". Recusa a cara de página de SaaS (cartões com ícone, degradê, títulos com rótulo em cima).
+Site sóbrio de empresa de software (02/12/2026). Substituiu a primeira tentativa, a "tabela de distribuidor", que o usuário recusou: parecia fantasia e não parecia empresa de software.
 
-## Cores (só três, cada uma com um papel)
+A empresa é só tinta e papel; cada produto traz a sua cor apenas dentro da sua parte. As telas reais do caixa, com dados de exemplo, são a prova e carregam a página.
 
-| Nome | Valor | Papel |
+## Cores
+
+| Nome | Valor | Uso |
 |---|---|---|
-| Tinta | `#14181F` | Texto, fios grossos, cabeçalho da tabela, faixa dos Parceiros, fechamento |
-| Tinta 2 | `#48505C` | Texto de apoio, códigos, rótulos |
-| Papel | `#FFFFFF` | Fundo |
-| Zebra | `#F4F5F1` | Linhas pares da tabela |
-| Fio | `#D6D9D2` | Fios finos entre linhas |
-| Verde | `#15803D` | Só a faixa do Mercado Ágil |
-| Azul | `#0066FF` | Só a faixa do ÁgilCast e a TV de exemplo |
-| Amarelo marca-texto | `#FFD60A` | Só a ação de pedido (WhatsApp), a linha sob o mouse, a seleção de texto e o marca-texto do título |
-
-Nenhuma cor nova entra sem um papel novo.
+| Fundo | `#FFFFFF` | Página |
+| Fundo 2 | `#F6F6F4` | Quadro dos dados da empresa |
+| Tinta | `#0B0D12` | Texto, botão principal, bloco final escuro |
+| Tinta 2 | `#4A4F59` | Texto de apoio |
+| Tinta 3 | `#6B707A` | Legendas, rótulos, a segunda parte do título |
+| Fio | `#E6E6E2` | Linhas finas |
+| Verde | `#15803D` (claro `#EEF6F0`) | Só o Mercado Ágil |
+| Azul | `#0066FF` → `#00C2FF` (claro `#EEF4FF`) | Só o ÁgilCast; o degradê só no símbolo de play |
 
 ## Letras
 
-- **Archivo Narrow** 500/700, em caixa alta: nome da empresa, faixas, cabeçalhos, botões, códigos, "Onde".
-- **Archivo** 400 a 800: título (800, apertado) e texto corrido.
-- Números sempre tabulares (`font-variant-numeric: tabular-nums`).
-- Fontes servidas do próprio site, em `assets/fonts/`.
+- **Schibsted Grotesk** 400 a 700, guardada no site (`assets/fonts/`). Títulos em 600 com o espaço entre letras um pouco apertado (-0,03em).
+- Não usar `tabular-nums` nesta fonte: ela alarga a vírgula e o ponto.
+- A Geist foi tentada e trocada: é uma das fontes que mais aparecem em sites feitos por IA.
 
-## Estrutura
+## Peças
 
-1. Timbre: nome grande em caixa alta à esquerda; ficha à direita (tabela, para quem, preços sob consulta, pedidos). No celular a ficha mostra só a primeira linha.
-2. Barra fixa com as seções e o botão amarelo Fazer pedido.
-3. Título com o marca-texto que passa uma vez nas últimas palavras.
-4. Faixa amarela de pedido pelo WhatsApp.
-5. A tabela: cabeçalho Cód. / Descrição / Onde, uma faixa por produto, linhas de 56 px no mínimo, e um "Anexo" com a prova (foto do caixa, TV de exemplo).
-6. Condições gerais, Dados do fornecedor (razão social, CNPJ, cidade, contatos) e o fechamento escuro com o pedido.
+- Botões de 46 px, cantos de 10 px: o principal preto, o secundário com borda.
+- Fotos em moldura com cantos de 14 px e uma sombra suave; nunca borda e sombra juntas.
+- Cada produto: texto com a lista (marcas de visto desenhadas em SVG na cor do produto) e a imagem num painel na cor clara do produto.
+- "Como trabalhamos" com passos numerados, porque a ordem importa.
+- Sem rótulo pequeno em cima dos títulos, sem grade de cartões com ícone, sem texto em degradê.
 
-## Regras
+## Movimento
 
-- Bordas retas, sem cantos arredondados nem sombras. Fios de 1 px entre linhas, 2 px em caixas, 6 a 10 px para abrir seções.
-- Movimento só com saída exponencial (`cubic-bezier(.16,1,.3,1)`) e respeitando `prefers-reduced-motion`.
-- Conteúdo visível sem esperar animação.
-- Preços que aparecem são de exemplo e dizem isso na legenda. Nunca preço dos sistemas.
-- Imagens só com dados fictícios. Não citar a loja piloto.
-- No celular as linhas da tabela empilham (código, descrição, detalhe, "Onde:").
+Só um: a foto do caixa assenta no lugar ao abrir a página (sobe e ganha sombra, saída exponencial), já visível desde o começo e desligado com `prefers-reduced-motion`. A barra do alto ganha uma linha fina quando a página rola.
+
+## Conteúdo
+
+- Preços e números que aparecem são de exemplo e dizem isso.
+- Só imagens com dados fictícios ("Mercadinho Exemplo"). Não citar a loja piloto.
+- Nunca preço dos sistemas. Endereço só "Belo Horizonte, MG".

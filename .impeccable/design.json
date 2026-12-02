@@ -1,9 +1,7 @@
 {
-  "world": "tabela de preços de distribuidor",
-  "colors": { "tinta": "#14181F", "tinta2": "#48505C", "papel": "#FFFFFF", "zebra": "#F4F5F1", "fio": "#D6D9D2", "verde": "#15803D", "azul": "#0066FF", "amarelo": "#FFD60A" },
-  "roles": { "verde": "faixa Mercado Ágil", "azul": "faixa ÁgilCast", "amarelo": "pedido, linha ativa, marca-texto" },
-  "fonts": { "display": "Archivo Narrow 500-700 caixa alta", "texto": "Archivo 400-800" },
-  "rowUnit": "56px",
-  "radius": 0,
+  "world": "empresa de software sóbria",
+  "colors": { "fundo": "#FFFFFF", "fundo2": "#F6F6F4", "tinta": "#0B0D12", "tinta2": "#4A4F59", "tinta3": "#6B707A", "fio": "#E6E6E2", "verde": "#15803D", "verdeClaro": "#EEF6F0", "azul": "#0066FF", "ciano": "#00C2FF", "azulClaro": "#EEF4FF" },
+  "fonts": { "texto": "Schibsted Grotesk 400-700" },
+  "radius": { "moldura": "14px", "botao": "10px", "painel": "20px" },
   "easing": "cubic-bezier(.16,1,.3,1)"
 }
