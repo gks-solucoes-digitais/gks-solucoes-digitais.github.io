@@ -36,7 +36,7 @@ Software written from scratch for the reality of the interior store: installed i
 
 ## Brand Commitments
 
-- Company: GKS Soluções Digitais (no logo yet; a simple wordmark is fine).
+- Company: GKS Soluções Digitais. Logo "Tela ligada" (02/12/2026): a squared G drawn as a screen, with a green "on" light (#16A34A; #22C55E on dark). Files and rules in `marca/README.md`.
 - Mercado Ágil: green, primary #15803D (its system default color).
 - ÁgilCast: wordmark "**Ágil**Cast" (Ágil bold #0066FF, Cast light #334155), play symbol with two waves in a #0066FF → #00C2FF gradient, Inter font. Source: `agilcast-saas/docs/specs/05-brand-identity.md`.
 - Voice: Brazilian Portuguese, simple and direct, as if talking to a store owner. No tech jargon in headlines.

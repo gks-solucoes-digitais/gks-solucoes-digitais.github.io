@@ -16,6 +16,7 @@ A empresa é só tinta e papel; cada produto traz a sua cor apenas dentro da sua
 | Fio | `#E6E6E2` | Linhas finas |
 | Verde | `#15803D` (claro `#EEF6F0`) | Só o Mercado Ágil |
 | Azul | `#0066FF` → `#00C2FF` (claro `#EEF4FF`) | Só o ÁgilCast; o degradê só no símbolo de play |
+| Luz verde | `#16A34A` | Só a bolinha do logo da empresa |
 
 ## Letras
 
@@ -25,6 +26,7 @@ A empresa é só tinta e papel; cada produto traz a sua cor apenas dentro da sua
 
 ## Peças
 
+- Logo "Tela ligada" no alto: o G em forma de tela com a luz verde de ligado, em SVG dentro da página, e o nome em texto ao lado. Arquivos e regras em `marca/README.md`.
 - Botões de 46 px, cantos de 10 px: o principal preto, o secundário com borda.
 - Fotos em moldura com cantos de 14 px e uma sombra suave; nunca borda e sombra juntas.
 - Cada produto: texto com a lista (marcas de visto desenhadas em SVG na cor do produto) e a imagem num painel na cor clara do produto.
