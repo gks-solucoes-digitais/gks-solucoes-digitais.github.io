@@ -172,6 +172,8 @@
   .lista-linhas b { display: block; font-weight: 600; font-size: 1.06rem; letter-spacing: -0.01em; }
   .lista-linhas span { display: block; margin-top: 4px; color: var(--tinta-2); font-size: 0.97rem; }
   .parceiros .botao { margin-top: 28px; }
+  .grupos-parceiros { display: grid; gap: 36px; }
+  .subtitulo { font-weight: 600; font-size: 0.95rem; color: var(--tinta-3); margin-bottom: 4px; }
 
   /* Empresa */
   .empresa { display: grid; gap: 40px; }
@@ -358,15 +360,25 @@
   <div class="folha parceiros">
     <div>
       <h2 id="t-parceiros" class="titulo">Para representantes e empresas parceiras.</h2>
-      <p class="intro">Trabalhamos com quem vende e atende na sua região, e com empresas que precisam ligar sistemas.</p>
+      <p class="intro">Trabalhamos com quem vende e atende lojas na sua região, e com empresas de pagamento e de sistemas que querem chegar ao caixa do mercado do interior.</p>
       <a class="botao botao-cheio" href="https://wa.me/5598984437258?text=Ol%C3%A1%2C%20quero%20falar%20sobre%20parceria%20com%20a%20GKS" rel="noopener">Falar sobre parceria</a>
     </div>
-    <ul class="lista-linhas">
-      <li><b>Representantes</b><span>Venda e dê suporte aos nossos sistemas na sua cidade.</span></li>
-      <li><b>Integrações</b><span>Ligação com outros sistemas e serviços que a loja já usa.</span></li>
-      <li><b>Sistemas sob encomenda</b><span>Programas feitos do jeito da sua empresa.</span></li>
-      <li><b>Consultoria em tecnologia</b><span>Ajuda para escolher, organizar e manter a tecnologia do negócio.</span></li>
-    </ul>
+    <div class="grupos-parceiros">
+      <div>
+        <h3 class="subtitulo">Representantes</h3>
+        <ul class="lista-linhas">
+          <li><b>Venda na sua região</b><span>Você apresenta os sistemas e atende as lojas da sua cidade e das vizinhas.</span></li>
+          <li><b>Treinamento e suporte de quem faz o sistema</b><span>Dúvidas técnicas e correções vêm direto da equipe que escreve o programa.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="subtitulo">Empresas de pagamento e de sistemas</h3>
+        <ul class="lista-linhas">
+          <li><b>Cartão e Pix direto no caixa</b><span>Integração com a maquininha dentro do caixa da loja, em preparação.</span></li>
+          <li><b>Ligação com outros sistemas</b><span>O servidor fica na loja e conversa com outros programas que ela já usa.</span></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -374,7 +386,7 @@
   <div class="folha empresa">
     <div>
       <h2 id="t-empresa" class="titulo">Sobre a GKS.</h2>
-      <p class="intro">A GKS Soluções Digitais desenvolve e licencia programas de computador para o comércio. Os sistemas são escritos do zero, no Brasil, lado a lado com quem usa todos os dias.</p>
+      <p class="intro">A GKS Soluções Digitais desenvolve e licencia programas de computador para o comércio. Os sistemas são escritos do zero, no Brasil, lado a lado com quem usa todos os dias. Também fazemos sistemas sob encomenda e consultoria em tecnologia.</p>
       <p class="intro">As telas seguem o jeito que a loja já trabalha, para a equipe não precisar reaprender.</p>
     </div>
     <dl class="dados">
@@ -393,6 +405,7 @@
       <div>
         <h2 id="t-conversa">Vamos conversar sobre a sua loja?</h2>
         <p>Mande uma mensagem contando como a loja funciona hoje. A gente responde e marca uma demonstração.</p>
+        <p>O valor depende do tamanho da loja e do número de caixas. A gente explica tudo na conversa, sem compromisso.</p>
         <p class="numero">WhatsApp <a href="https://wa.me/5598984437258?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20GKS" rel="noopener">(98) 98443-7258</a></p>
       </div>
       <div class="acoes">
