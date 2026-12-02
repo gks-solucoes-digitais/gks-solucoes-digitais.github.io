@@ -62,6 +62,10 @@
   .topo nav { display: none; gap: 28px; font-size: 0.95rem; color: var(--tinta-2); }
   .topo nav a { text-decoration: none; transition: color 160ms var(--saida); }
   .topo nav a:hover { color: var(--tinta); }
+  .topo nav a { position: relative; }
+  .topo nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 2px; border-radius: 1px; background: var(--tinta); transform: scaleX(0); transform-origin: left; transition: transform 260ms var(--saida); }
+  .topo nav a[aria-current] { color: var(--tinta); }
+  .topo nav a[aria-current]::after { transform: none; }
   @media (min-width: 900px) { .topo nav { display: flex; } }
 
   .botao { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 46px; padding: 0 20px; border-radius: 10px; font: inherit; font-size: 0.98rem; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; border: 1px solid transparent; transition: background-color 180ms var(--saida), color 180ms var(--saida), border-color 180ms var(--saida), transform 180ms var(--saida); }
@@ -85,12 +89,12 @@
   .palco { position: relative; margin-top: 48px; }
   .tela-caixa { border-radius: var(--raio); overflow: hidden; box-shadow: var(--sombra); background: #13703A; }
   @media (prefers-reduced-motion: no-preference) {
-    .tela-caixa { animation: assentar 1300ms var(--saida) 120ms both; }
+    .tela-caixa { animation: assentar 900ms var(--saida) 120ms both; }
     @keyframes assentar { from { transform: translateY(28px) scale(0.985); box-shadow: 0 4px 10px -6px rgba(11,13,18,0.2); } to { transform: none; box-shadow: var(--sombra); } }
   }
   .palco figcaption { margin-top: 14px; font-size: 0.86rem; color: var(--tinta-3); }
   .tv-flutuante { display: none; }
-  .amostra { display: block; padding: 7px 4px 1px; font-size: 0.78rem; color: #A9AEB8; }
+  .amostra { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 0 0 4px; font-size: 0.78rem; color: #A9AEB8; }
   @media (min-width: 1000px) {
     .palco { margin-right: 150px; }
     .tv-flutuante { display: block; position: absolute; right: -150px; top: -96px; width: 330px; border-radius: 12px; padding: 8px; background: var(--tinta); box-shadow: var(--sombra); }
@@ -146,7 +150,10 @@
 
   /* TV de exemplo */
   .tv { background: var(--tinta); border-radius: 12px; padding: 10px; box-shadow: var(--sombra); }
-  .tv-tela { container-type: inline-size; aspect-ratio: 16 / 9; display: grid; grid-template-columns: 1.35fr 1fr; border-radius: 4px; overflow: hidden; background: var(--azul); color: #fff; }
+  .tv-tela { position: relative; container-type: inline-size; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: var(--azul); color: #fff; }
+  .tv-prog { position: absolute; inset: 0; display: grid; grid-template-columns: 1.35fr 1fr; background: var(--azul); visibility: hidden; }
+  .tv-prog.ativo { visibility: visible; z-index: 2; }
+  .tv-prog.saindo { visibility: visible; z-index: 1; }
   .tv-ofertas { padding: 5cqw 4cqw; display: flex; flex-direction: column; justify-content: center; gap: 2cqw; }
   .tv-tit { font-weight: 700; font-size: 4.6cqw; line-height: 1; letter-spacing: -0.02em; }
   .tv-item { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5cqw; border-bottom: 0.25cqw solid rgba(255,255,255,0.28); padding-bottom: 1.2cqw; font-size: 2.6cqw; font-weight: 500; }
@@ -156,12 +163,30 @@
   .tv-lado .grande { font-size: 10.5cqw; font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
   .tv-pe { width: 26%; height: 10px; margin: 0 auto; background: #2A2E37; border-radius: 0 0 6px 6px; }
 
+  .controle-tv { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .setor, .pausar { font: inherit; cursor: pointer; border: 0; }
+  .setor { min-height: 36px; padding: 0 14px; border-radius: 9px; background: #fff; color: var(--tinta); font-size: 0.92rem; font-weight: 500; transition: background-color 180ms var(--saida), color 180ms var(--saida); }
+  .setor:hover { background: #DCE8FF; }
+  .setor[aria-pressed="true"] { background: var(--azul); color: #fff; }
+  .pausar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: transparent; color: var(--tinta-2); transition: color 160ms var(--saida), background-color 160ms var(--saida); }
+  .pausar:hover { color: var(--tinta); background: #fff; }
+  .pausar svg { width: 16px; height: 16px; }
+  .pausar .i-play, .pausar.parada .i-pausa { display: none; }
+  .pausar.parada .i-play { display: block; }
+  .amostra .pausar { width: 28px; height: 28px; color: #A9AEB8; }
+  .amostra .pausar:hover { color: #fff; background: #2A2E37; }
+  .amostra .pausar:focus-visible { outline-color: #fff; }
+  .legenda-tv { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .legenda-tv .pausar { flex: none; margin-top: -6px; }
+  .setor[hidden], .pausar[hidden], .controle-tv[hidden] { display: none; }
+  @media (pointer: coarse) { .setor { min-height: 44px; } .pausar, .amostra .pausar { width: 44px; height: 44px; } }
+
   /* Como trabalhamos */
   .passos { margin: 56px 0 0; padding: 0; list-style: none; display: grid; gap: 0; counter-reset: passo; }
   @media (min-width: 900px) { .passos { grid-template-columns: repeat(4, 1fr); } }
   .passos li { position: relative; padding: 26px 0 26px 56px; border-top: 1px solid var(--fio); }
   @media (min-width: 900px) { .passos li { padding: 28px 28px 0 0; border-top: 0; } .passos li::after { content: ""; position: absolute; top: 15px; left: 44px; right: 12px; height: 1px; background: var(--fio); } .passos li:last-child::after { display: none; } }
-  .passos li::before { counter-increment: passo; content: counter(passo); position: absolute; left: 0; top: 24px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid #CFD0CC; display: grid; place-items: center; font-size: 0.9rem; font-weight: 600; background: #fff; }
+  .passos li::before { counter-increment: passo; content: counter(passo); position: absolute; left: 0; top: 24px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--tinta); display: grid; place-items: center; font-size: 0.9rem; font-weight: 600; background: var(--tinta); color: #fff; }
   @media (min-width: 900px) { .passos li::before { top: 0; } .passos li { padding-top: 56px; } }
   .passos b { display: block; font-weight: 600; font-size: 1.08rem; letter-spacing: -0.01em; }
   .passos span { display: block; margin-top: 6px; color: var(--tinta-2); font-size: 0.97rem; line-height: 1.5; }
@@ -193,6 +218,9 @@
   .escuro { background: var(--tinta); color: #fff; border-radius: 22px; padding: clamp(36px, 6vw, 72px); display: grid; gap: 28px; align-items: end; }
   @media (min-width: 900px) { .escuro { grid-template-columns: 1.3fr auto; } }
   .escuro h2 { font-weight: 600; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.05; letter-spacing: -0.03em; max-width: 16ch; text-wrap: balance; }
+  .escuro { position: relative; }
+  .marca-fim { display: none; }
+  @media (min-width: 900px) { .marca-fim { display: block; position: absolute; top: clamp(36px, 6vw, 72px); right: clamp(36px, 6vw, 72px); width: 112px; height: auto; overflow: visible; } }
   .escuro p { margin-top: 16px; color: #B8BCC6; max-width: 48ch; font-size: 1.06rem; }
   .escuro .acoes { margin-top: 0; }
   .escuro .botao-cheio { background: #fff; color: var(--tinta); }
@@ -221,6 +249,55 @@
     .topo nav { display: flex; order: 3; width: 100%; gap: 22px; overflow-x: auto; scrollbar-width: none; padding: 6px 0 10px; font-size: 0.92rem; }
     section[id] { scroll-margin-top: 116px; }
   }
+
+  /* Movimento: as telas ligam. Tudo aparece pronto sem script; a classe "anima" só entra quando há
+     IntersectionObserver e a pessoa não pediu menos movimento. */
+  .marca-g { overflow: visible; }
+  .led-halo { opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .liga { position: relative; }
+  .liga::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; background: var(--tinta); opacity: 0; pointer-events: none; }
+  .vitrine .liga { border-radius: 10px; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .marca-g .led { animation: acender 500ms var(--saida) 150ms both; }
+    .marca-g .led-halo { animation: halo 900ms var(--saida) 250ms both; }
+    .tela-caixa::after { animation: ligar 800ms var(--saida) 350ms both; }
+    .tv-flutuante .tv-tela::after { animation: ligar 800ms var(--saida) 800ms both; }
+    .anima .ligada.liga::after { transition: opacity 800ms var(--saida); }
+    .anima .ao-ver.liga:not(.ligada)::after { opacity: 0.82; }
+
+    .anima .recursos path { stroke-dasharray: 22; }
+    .anima .recursos.ligada path { transition: stroke-dashoffset 360ms var(--saida); }
+    .anima .recursos:not(.ligada) path { stroke-dashoffset: 23; }
+    .anima .recursos li:nth-child(2) path { transition-delay: 70ms; }
+    .anima .recursos li:nth-child(3) path { transition-delay: 140ms; }
+    .anima .recursos li:nth-child(4) path { transition-delay: 210ms; }
+    .anima .recursos li:nth-child(5) path { transition-delay: 280ms; }
+
+    .anima .passos.ligada li::before { transition: background-color 300ms var(--saida), color 300ms var(--saida), border-color 300ms var(--saida); }
+    .anima .passos li::after { transform-origin: left; }
+    .anima .passos.ligada li::after { transition: transform 320ms var(--saida); }
+    .anima .passos:not(.ligada) li::before { background: #fff; color: var(--tinta); border-color: #CFD0CC; }
+    .anima .passos:not(.ligada) li::after { transform: scaleX(0); }
+    .anima .passos li:nth-child(1)::after { transition-delay: 120ms; }
+    .anima .passos li:nth-child(2)::before { transition-delay: 260ms; }
+    .anima .passos li:nth-child(2)::after { transition-delay: 380ms; }
+    .anima .passos li:nth-child(3)::before { transition-delay: 520ms; }
+    .anima .passos li:nth-child(3)::after { transition-delay: 640ms; }
+    .anima .passos li:nth-child(4)::before { transition-delay: 780ms; }
+
+    .anima .marca-fim path { stroke-dasharray: 1; }
+    .anima .marca-fim.ligada path { transition: stroke-dashoffset 900ms var(--saida); }
+    .anima .marca-fim:not(.ligada) path { stroke-dashoffset: 1.02; }
+    .anima .marca-fim.ligada .led { transition: fill 300ms var(--saida) 650ms; }
+    .anima .marca-fim:not(.ligada) .led { fill: #2A2E37; }
+    .anima .marca-fim.ligada .led-halo { animation: halo 900ms var(--saida) 700ms both; }
+
+    @keyframes acender { from { fill: #C4C7CC; } }
+    @keyframes halo { from { opacity: 0.55; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+    @keyframes ligar { from { opacity: 0.82; } to { opacity: 0; } }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .botao:hover .seta, .botao:active { transform: none; } }
+
   @media (max-width: 599px) {
     .fatos ul { grid-template-columns: 1fr; }
     .fatos li, .fatos li + li, .fatos li:nth-child(3) { padding: 18px 0; border-left: 0; }
@@ -232,7 +309,7 @@
 
 <header class="topo" id="topo">
   <div class="folha">
-    <a class="marca" href="#" aria-label="GKS Soluções Digitais, início"><svg class="marca-g" viewBox="8 8 49.6 48" aria-hidden="true"><path d="M52 21A9 9 0 0 0 43 12H21a9 9 0 0 0-9 9v22a9 9 0 0 0 9 9h22a9 9 0 0 0 9-9v-3H36" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="53" cy="28.5" r="4.6" fill="#16A34A"/></svg><span class="marca-nome">GKS <span>Soluções Digitais</span></span></a>
+    <a class="marca" href="#" aria-label="GKS Soluções Digitais, início"><svg class="marca-g" viewBox="8 8 49.6 48" aria-hidden="true"><path d="M52 21A9 9 0 0 0 43 12H21a9 9 0 0 0-9 9v22a9 9 0 0 0 9 9h22a9 9 0 0 0 9-9v-3H36" fill="none" stroke="currentColor" stroke-width="8"/><circle class="led-halo" cx="53" cy="28.5" r="4.6" fill="#16A34A"/><circle class="led" cx="53" cy="28.5" r="4.6" fill="#16A34A"/></svg><span class="marca-nome">GKS <span>Soluções Digitais</span></span></a>
     <nav aria-label="Seções">
       <a href="#produtos">Produtos</a>
       <a href="#como-trabalhamos">Como trabalhamos</a>
@@ -255,9 +332,10 @@
     </div>
 
     <figure class="palco">
-      <div class="tela-caixa"><img src="img/caixa-mercado-agil.jpg" width="1600" height="900" alt="Tela de venda do caixa do Mercado Ágil, com os itens da venda, o total e as teclas de atalho" fetchpriority="high"></div>
-      <div class="tv-flutuante" aria-hidden="true">
-        <div class="tv-tela">
+      <div class="tela-caixa liga"><img src="img/caixa-mercado-agil.jpg" width="1600" height="900" alt="Tela de venda do caixa do Mercado Ágil, com os itens da venda, o total e as teclas de atalho" fetchpriority="high"></div>
+      <div class="tv-flutuante" data-tv="acougue">
+        <div class="tv-tela liga" aria-hidden="true">
+          <div class="tv-prog ativo" data-prog="acougue">
           <div class="tv-ofertas">
             <div class="tv-tit">Ofertas do açougue</div>
             <div class="tv-item">Alcatra (kg) <b>R$ 39,90</b></div>
@@ -265,8 +343,9 @@
             <div class="tv-item">Linguiça toscana (kg) <b>R$ 19,90</b></div>
           </div>
           <div class="tv-lado"><div class="peq">Só hoje</div><div class="grande">-20%</div><div class="peq">Carne moída</div></div>
+          </div>
         </div>
-        <span class="amostra">ÁgilCast · preços de exemplo</span>
+        <div class="amostra"><span>ÁgilCast · preços de exemplo</span><button type="button" class="pausar" hidden aria-label="Pausar a programação"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pausa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button></div>
       </div>
       <figcaption>Tela de venda do caixa do Mercado Ágil. Dados de exemplo.</figcaption>
     </figure>
@@ -295,7 +374,7 @@
         <p class="produto-frase">Gestão e frente de caixa para mercados e atacarejos, do caixa ao financeiro.</p>
         <span class="situacao">Em implantação no primeiro cliente</span>
         <p class="nota-situacao">Implantação acompanhada de perto, com os dados do sistema antigo.</p>
-        <ul class="recursos verde">
+        <ul class="recursos verde ao-ver">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Caixa com as teclas que o operador já conhece.</b> Mesmo menu numerado, as coisas no mesmo lugar.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Estoque e entrada das notas de compra</b> direto do arquivo da nota, etiquetas de gôndola e envio para a balança.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Financeiro da loja:</b> crediário, contas a pagar e a receber, conferência de caixa e o resultado do mês.</span></li>
@@ -305,7 +384,7 @@
         <a class="botao botao-linha" href="https://wa.me/5598984437258?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Mercado%20%C3%81gil" rel="noopener">Quero ver o Mercado Ágil<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <figure class="vitrine vitrine-verde">
-        <img src="img/caixa-menu.jpg" width="1010" height="765" alt="Menu de Operações do caixa do Mercado Ágil, com as opções numeradas: cancelar itens, cancelar venda, desconto, retiradas, entradas, orçamento, operador, clientes e outras" loading="lazy">
+        <div class="liga ao-ver"><img src="img/caixa-menu.jpg" width="1010" height="765" alt="Menu de Operações do caixa do Mercado Ágil, com as opções numeradas: cancelar itens, cancelar venda, desconto, retiradas, entradas, orçamento, operador, clientes e outras" loading="lazy"></div>
         <figcaption>Menu de Operações do caixa, com as opções numeradas. Dados de exemplo.</figcaption>
       </figure>
     </article>
@@ -317,7 +396,7 @@
           <span><b>Ágil</b><i>Cast</i></span>
         </h3>
         <p class="produto-frase">As TVs da loja mostrando ofertas, preços e anúncios, sem montar arte toda manhã.</p>
-        <ul class="recursos azul">
+        <ul class="recursos azul ao-ver">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Smart TV ou TV comum.</b> Funciona no navegador da Smart TV ou num aparelhinho Android ligado na TV.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Passa mesmo sem internet.</b> A programação fica guardada no aparelho.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Uma programação por setor:</b> açougue, hortifrúti, padaria e caixas.</span></li>
@@ -327,9 +406,10 @@
         <a class="botao botao-linha" href="https://wa.me/5598984437258?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20%C3%81gilCast" rel="noopener">Quero ver o ÁgilCast<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="link-externo" href="https://agilcast.vercel.app/" target="_blank" rel="noopener">Ver o site do ÁgilCast<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="so-leitor"> (abre outro site)</span></a>
       </div>
-      <figure class="vitrine vitrine-azul">
+      <figure class="vitrine vitrine-azul" data-tv="hortifruti">
         <div class="tv" role="img" aria-label="Exemplo de TV do hortifrúti com o ÁgilCast: tomate, banana prata e alface com preço, e 15% de desconto nas frutas só hoje">
-          <div class="tv-tela">
+          <div class="tv-tela liga ao-ver">
+            <div class="tv-prog ativo" data-prog="hortifruti">
             <div class="tv-ofertas">
               <div class="tv-tit">Hortifrúti da semana</div>
               <div class="tv-item">Tomate (kg) <b>R$ 6,99</b></div>
@@ -337,10 +417,17 @@
               <div class="tv-item">Alface (unidade) <b>R$ 2,99</b></div>
             </div>
             <div class="tv-lado"><div class="peq">Só hoje</div><div class="grande">-15%</div><div class="peq">Frutas</div></div>
+            </div>
           </div>
         </div>
         <div class="tv-pe"></div>
-        <figcaption>Programação de exemplo numa TV do hortifrúti. Preços de exemplo.</figcaption>
+        <div class="controle-tv" role="group" aria-label="Programação da TV de exemplo" hidden>
+          <button type="button" class="setor" data-prog="hortifruti" aria-pressed="true">Hortifrúti</button>
+          <button type="button" class="setor" data-prog="acougue" aria-pressed="false">Açougue</button>
+          <button type="button" class="setor" data-prog="padaria" aria-pressed="false">Padaria</button>
+          <button type="button" class="setor" data-prog="caixas" aria-pressed="false">Caixas</button>
+        </div>
+        <figcaption class="legenda-tv"><span>Programação de exemplo, uma para cada setor da loja. Preços de exemplo.</span><button type="button" class="pausar" hidden aria-label="Pausar a programação"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pausa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button></figcaption>
       </figure>
     </article>
   </div>
@@ -349,7 +436,7 @@
 <section id="como-trabalhamos" class="secao" aria-labelledby="t-como">
   <div class="folha">
     <h2 id="t-como" class="titulo">Do primeiro contato ao dia a dia da loja.</h2>
-    <ol class="passos">
+    <ol class="passos ao-ver">
       <li><b>Conversa</b><span>Você conta como a loja funciona hoje e o que mais dá trabalho.</span></li>
       <li><b>Demonstração</b><span>Mostramos o sistema funcionando, com a rotina da sua loja.</span></li>
       <li><b>Implantação</b><span>Trazemos os dados do sistema antigo e acompanhamos a troca de perto.</span></li>
@@ -404,6 +491,7 @@
 <section class="conversa" aria-labelledby="t-conversa">
   <div class="folha">
     <div class="escuro">
+      <svg class="marca-fim ao-ver" viewBox="8 8 49.6 48" aria-hidden="true"><path pathLength="1" d="M52 21A9 9 0 0 0 43 12H21a9 9 0 0 0-9 9v22a9 9 0 0 0 9 9h22a9 9 0 0 0 9-9v-3H36" fill="none" stroke="#fff" stroke-width="8"/><circle class="led-halo" cx="53" cy="28.5" r="4.6" fill="#22C55E"/><circle class="led" cx="53" cy="28.5" r="4.6" fill="#22C55E"/></svg>
       <div>
         <h2 id="t-conversa">Vamos conversar sobre a sua loja?</h2>
         <p>Mande uma mensagem contando como a loja funciona hoje. A gente responde e marca uma demonstração.</p>
@@ -433,6 +521,93 @@
     function marcar() { topo.classList.toggle('rolou', window.scrollY > 8); }
     marcar();
     window.addEventListener('scroll', marcar, { passive: true });
+
+    if (!('IntersectionObserver' in window)) return;
+    var menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    // As telas, os passos e o logo do fim ligam uma vez, quando aparecem
+    document.documentElement.classList.add('anima');
+    var aoVer = new IntersectionObserver(function (itens) {
+      itens.forEach(function (i) {
+        if (i.isIntersecting) { i.target.classList.add('ligada'); aoVer.unobserve(i.target); }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.ao-ver').forEach(function (e) { aoVer.observe(e); });
+
+    // Seção em que a pessoa está, marcada no menu
+    var links = {};
+    document.querySelectorAll('.topo nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var secoes = new IntersectionObserver(function (itens) {
+      itens.forEach(function (i) {
+        var a = links[i.target.id];
+        if (i.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-40% 0px -59% 0px' });
+    Object.keys(links).forEach(function (id) { secoes.observe(document.getElementById(id)); });
+
+    // TVs de exemplo: uma programação por setor
+    var PROGRAMAS = {
+      hortifruti: { titulo: 'Hortifrúti da semana', itens: [['Tomate (kg)', '6,99'], ['Banana prata (kg)', '5,49'], ['Alface (unidade)', '2,99']], desconto: '-15%', alvo: 'Frutas', rotulo: 'Exemplo de TV do hortifrúti com o ÁgilCast: tomate, banana prata e alface com preço, e 15% de desconto nas frutas só hoje' },
+      acougue: { titulo: 'Ofertas do açougue', itens: [['Alcatra (kg)', '39,90'], ['Frango inteiro (kg)', '11,49'], ['Linguiça toscana (kg)', '19,90']], desconto: '-20%', alvo: 'Carne moída', rotulo: 'Exemplo de TV do açougue com o ÁgilCast: alcatra, frango inteiro e linguiça toscana com preço, e 20% de desconto na carne moída só hoje' },
+      padaria: { titulo: 'Padaria do dia', itens: [['Pão francês (kg)', '14,90'], ['Pão de queijo (kg)', '29,90'], ['Bolo de fubá (un.)', '12,99']], desconto: '-10%', alvo: 'Bolos', rotulo: 'Exemplo de TV da padaria com o ÁgilCast: pão francês, pão de queijo e bolo de fubá com preço, e 10% de desconto nos bolos só hoje' },
+      caixas: { titulo: 'Perto do caixa', itens: [['Chocolate ao leite', '4,99'], ['Pilha AA (par)', '7,90'], ['Goma de mascar', '1,50']], desconto: '-10%', alvo: 'Chocolates', rotulo: 'Exemplo de TV dos caixas com o ÁgilCast: chocolate, pilha e goma de mascar com preço, e 10% de desconto nos chocolates só hoje' }
+    };
+    var ORDEM = ['hortifruti', 'acougue', 'padaria', 'caixas'];
+
+    function peca(classe, texto) { var d = document.createElement('div'); d.className = classe; if (texto) d.textContent = texto; return d; }
+    function montar(id) {
+      var p = PROGRAMAS[id], prog = peca('tv-prog'), ofertas = peca('tv-ofertas'), lado = peca('tv-lado');
+      prog.dataset.prog = id;
+      ofertas.appendChild(peca('tv-tit', p.titulo));
+      p.itens.forEach(function (i) {
+        var linha = peca('tv-item', i[0] + ' '), b = document.createElement('b');
+        b.textContent = 'R$ ' + i[1]; linha.appendChild(b); ofertas.appendChild(linha);
+      });
+      lado.appendChild(peca('peq', 'Só hoje')); lado.appendChild(peca('grande', p.desconto)); lado.appendChild(peca('peq', p.alvo));
+      prog.appendChild(ofertas); prog.appendChild(lado);
+      return prog;
+    }
+
+    document.querySelectorAll('[data-tv]').forEach(function (caixa) {
+      var tela = caixa.querySelector('.tv-tela'), tv = caixa.querySelector('.tv[role="img"]');
+      var pausar = caixa.querySelector('.pausar'), controle = caixa.querySelector('.controle-tv');
+      var botoes = caixa.querySelectorAll('.setor');
+      var atual = caixa.dataset.tv, parada = false, visivel = false, relogio = null;
+      ORDEM.forEach(function (id) { if (id !== atual) tela.appendChild(montar(id)); });
+      function prog(id) { return tela.querySelector('.tv-prog[data-prog="' + id + '"]'); }
+
+      function mostrar(id) {
+        if (id === atual) return;
+        tela.querySelectorAll('.tv-prog').forEach(function (p) { p.classList.remove('saindo'); p.getAnimations().forEach(function (a) { a.cancel(); }); });
+        var sai = prog(atual), entra = prog(id);
+        atual = id;
+        sai.classList.remove('ativo'); sai.classList.add('saindo');
+        entra.classList.add('ativo');
+        var calmo = menosMovimento.matches;
+        var tempo = { duration: calmo ? 200 : 600, easing: 'cubic-bezier(.16, 1, .3, 1)' };
+        var passagem = entra.animate(calmo ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: 'translateX(100%)' }, { transform: 'none' }], tempo);
+        if (!calmo) sai.animate([{ transform: 'none' }, { transform: 'translateX(-100%)' }], tempo);
+        passagem.onfinish = function () { sai.classList.remove('saindo'); };
+        botoes.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.prog === id)); });
+        if (tv) tv.setAttribute('aria-label', PROGRAMAS[id].rotulo);
+      }
+      function acertar() {
+        clearInterval(relogio); relogio = null;
+        if (!parada && visivel && !document.hidden && !menosMovimento.matches) {
+          relogio = setInterval(function () { mostrar(ORDEM[(ORDEM.indexOf(atual) + 1) % ORDEM.length]); }, 4500);
+        }
+        pausar.hidden = menosMovimento.matches;
+        pausar.classList.toggle('parada', parada);
+        pausar.setAttribute('aria-label', parada ? 'Continuar a programação' : 'Pausar a programação');
+      }
+      pausar.addEventListener('click', function () { parada = !parada; acertar(); });
+      botoes.forEach(function (b) { b.addEventListener('click', function () { parada = true; mostrar(b.dataset.prog); acertar(); }); });
+      if (controle) controle.hidden = false;
+      new IntersectionObserver(function (i) { visivel = i[i.length - 1].isIntersecting; acertar(); }, { threshold: 0.4 }).observe(tela);
+      document.addEventListener('visibilitychange', acertar);
+      if (menosMovimento.addEventListener) menosMovimento.addEventListener('change', acertar);
+      acertar();
+    });
   })();
 </script>
 </body>

@@ -22,6 +22,6 @@ STORY: The visitor meets the company and its promise, sees the two products with
 
 FIRST VIEWPORT: Wordmark and nav with the WhatsApp button; headline and supporting line; primary WhatsApp button; the register screenshot already showing below.
 
-SIGNATURE: The hero screenshot settles into place once on load (translate and shadow, exponential ease-out, visible by default).
+SIGNATURE: "The screens turn on", from the company mark: on load the mark's light comes on, the register screenshot settles and lights up, then the TV; the sample TVs change program like ÁgilCast does (pausable, with sector buttons). Supporting motion only where it says something: steps fill in order, checks draw, the closing mark draws and lights. Visible by default, reduced-motion path throughout.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with a review, DESIGN.md and the published page.

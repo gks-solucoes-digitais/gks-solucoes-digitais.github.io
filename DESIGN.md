@@ -35,7 +35,13 @@ A empresa é só tinta e papel; cada produto traz a sua cor apenas dentro da sua
 
 ## Movimento
 
-Só um: a foto do caixa assenta no lugar ao abrir a página (sobe e ganha sombra, saída exponencial), já visível desde o começo e desligado com `prefers-reduced-motion`. A barra do alto ganha uma linha fina quando a página rola.
+A ideia vem do logo: **as telas ligam** (02/12/2026). Nada de seção que sobe e aparece ao rolar, e nada de parallax.
+
+- **Abertura (o momento principal):** a luz do logo acende, a foto do caixa assenta e liga, e depois liga a TV. Cerca de 1,6 segundo, só em CSS.
+- **TVs de exemplo:** a programação troca sozinha a cada 4,5 segundos (um quadro empurra o outro, 600 ms), só com a TV na tela e a aba aberta. Há botão de pausa, e os botões dos setores escolhem a programação e param a troca.
+- **Ao aparecer, uma vez só:** a foto do menu e a TV ligam, os vistos da lista se desenham, os passos se preenchem na ordem (a ordem importa) e, no bloco final, o G se desenha e a luz acende.
+- **Menu:** um traço marca a seção em que a pessoa está.
+- Sem script tudo aparece pronto: a classe `anima` só entra com `IntersectionObserver`. Com `prefers-reduced-motion`, nada se move nem troca sozinho, e a troca pelos botões vira uma passagem curta de opacidade.
 
 ## Conteúdo
 
