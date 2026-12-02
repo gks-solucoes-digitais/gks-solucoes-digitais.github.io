@@ -1,0 +1,9 @@
+{
+  "world": "tabela de preços de distribuidor",
+  "colors": { "tinta": "#14181F", "tinta2": "#48505C", "papel": "#FFFFFF", "zebra": "#F4F5F1", "fio": "#D6D9D2", "verde": "#15803D", "azul": "#0066FF", "amarelo": "#FFD60A" },
+  "roles": { "verde": "faixa Mercado Ágil", "azul": "faixa ÁgilCast", "amarelo": "pedido, linha ativa, marca-texto" },
+  "fonts": { "display": "Archivo Narrow 500-700 caixa alta", "texto": "Archivo 400-800" },
+  "rowUnit": "56px",
+  "radius": 0,
+  "easing": "cubic-bezier(.16,1,.3,1)"
+}
