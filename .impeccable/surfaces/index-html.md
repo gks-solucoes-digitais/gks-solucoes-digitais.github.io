@@ -16,7 +16,7 @@ Replaced 02/12/2026. The first direction (distributor price list) was published 
 
 THESIS: A calm, confident software company. The products are the proof; the real register screenshots carry the page. Refuses the price-list costume, eyebrow labels, icon-card grids and gradient text.
 
-OWN-WORLD: White paper, near-black ink, warm grays; the company itself is ink-only. Each product brings its own colour only inside its own section (Mercado Ágil green #15803D, ÁgilCast blue #0066FF with its play mark). Geist, self-hosted, one family. Screenshot frames rounded 14px with one soft offset shadow, never border plus shadow.
+OWN-WORLD: White paper, near-black ink, warm grays; the company itself is ink-only. Each product brings its own colour only inside its own section (Mercado Ágil green #15803D, ÁgilCast blue #0066FF with its play mark). Schibsted Grotesk, self-hosted, one family (Geist was tried and dropped as an overused face). Screenshot frames rounded 14px with one soft offset shadow, never border plus shadow.
 
 STORY: The visitor meets the company and its promise, sees the two products with real screens, learns how the work goes (the order matters, so steps are numbered), finds the partner path and the company's data, and starts a WhatsApp conversation.
 

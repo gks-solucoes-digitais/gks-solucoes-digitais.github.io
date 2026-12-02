@@ -44,6 +44,8 @@
   h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
   ul { padding: 0; list-style: none; }
   section[id] { scroll-margin-top: 76px; }
+  p, figcaption, li span { text-wrap: pretty; }
+  .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .folha { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
   @media (min-width: 760px) { .folha { padding: 0 32px; } }
 
@@ -65,7 +67,7 @@
   .botao:active { transform: translateY(1px); }
   .botao-cheio { background: var(--tinta); color: #fff; }
   .botao-cheio:hover { background: #262A33; }
-  .botao-linha { border-color: #D3D4D0; color: var(--tinta); background: #fff; }
+  .botao-linha { border-color: #8E929A; color: var(--tinta); background: #fff; }
   .botao-linha:hover { border-color: var(--tinta); }
   .botao-pequeno { height: 38px; padding: 0 14px; font-size: 0.92rem; border-radius: 9px; }
   .botao .seta { transition: transform 200ms var(--saida); }
@@ -73,12 +75,12 @@
 
   /* Abertura */
   .abertura { padding: 72px 0 0; overflow: hidden; }
-  @media (min-width: 760px) { .abertura { padding-top: 104px; } }
+  @media (min-width: 760px) { .abertura { padding-top: 76px; } }
   .abertura h1 { font-weight: 600; font-size: clamp(2.5rem, 6.6vw, 5rem); line-height: 1.02; letter-spacing: -0.035em; max-width: 13ch; text-wrap: balance; }
   .abertura h1 span { color: var(--tinta-3); }
   .abertura .linha-apoio { margin-top: 24px; max-width: 54ch; font-size: clamp(1.06rem, 1.6vw, 1.22rem); color: var(--tinta-2); line-height: 1.55; }
   .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-  .palco { position: relative; margin-top: 64px; }
+  .palco { position: relative; margin-top: 48px; }
   .tela-caixa { border-radius: var(--raio); overflow: hidden; box-shadow: var(--sombra); background: #1A2D6B; }
   @media (prefers-reduced-motion: no-preference) {
     .tela-caixa { animation: assentar 1300ms var(--saida) 120ms both; }
@@ -132,6 +134,12 @@
   .vitrine-verde { background: var(--verde-claro); }
   .vitrine-azul { background: var(--azul-claro); }
   .vitrine img { border-radius: 10px; box-shadow: var(--sombra); }
+  .nota-situacao { margin-top: 8px; font-size: 0.92rem; color: var(--tinta-2); }
+  .link-externo { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; margin-left: 4px; font-size: 0.95rem; font-weight: 500; color: var(--tinta-2); }
+  .link-externo:hover { color: var(--tinta); }
+  .link-externo svg { width: 15px; height: 15px; }
+  .numero { margin-top: 10px !important; font-size: 0.98rem !important; color: #fff !important; }
+  .numero a { text-decoration: none; border-bottom: 1px solid #6B707A; }
   .vitrine figcaption { margin-top: 14px; font-size: 0.86rem; color: var(--tinta-2); }
 
   /* TV de exemplo */
@@ -185,12 +193,30 @@
   .escuro .acoes { margin-top: 0; }
   .escuro .botao-cheio { background: #fff; color: var(--tinta); }
   .escuro .botao-cheio:hover { background: #E7E8EA; }
-  .escuro .botao-linha { background: transparent; color: #fff; border-color: #3A3F4A; }
+  .escuro .botao-linha { background: transparent; color: #fff; border-color: #6B707A; }
   .escuro .botao-linha:hover { border-color: #fff; }
 
   .rodape { margin-top: 56px; padding: 28px 0 40px; border-top: 1px solid var(--fio); font-size: 0.88rem; color: var(--tinta-3); }
   .rodape .folha { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
   @media (max-width: 520px) { .acoes .botao { flex: 1 1 100%; } }
+  @media (pointer: coarse) { .botao-pequeno { height: 44px; } }
+  @media (max-width: 979px) {
+    .produto { display: flex; flex-direction: column; gap: 0; align-items: stretch; }
+    .produto-texto { display: contents; }
+    .produto .vitrine { order: 1; margin-top: 28px; }
+    .produto .recursos { order: 2; }
+    .produto-texto .botao, .produto-texto .link-externo { order: 3; align-self: flex-start; }
+    .situacao { align-self: flex-start; }
+  }
+  @media (max-width: 899px) {
+    .topo .folha { flex-wrap: wrap; height: auto; padding-top: 12px; row-gap: 4px; column-gap: 10px; }
+    .topo nav a { white-space: nowrap; }
+    .topo nav { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 24px; }
+    .marca-nome { font-size: 0.95rem; }
+    .topo .botao-pequeno { padding: 0 12px; }
+    .topo nav { display: flex; order: 3; width: 100%; gap: 22px; overflow-x: auto; scrollbar-width: none; padding: 6px 0 10px; font-size: 0.92rem; }
+    section[id] { scroll-margin-top: 116px; }
+  }
   @media (max-width: 599px) {
     .fatos ul { grid-template-columns: 1fr; }
     .fatos li, .fatos li + li, .fatos li:nth-child(3) { padding: 18px 0; border-left: 0; }
@@ -209,7 +235,7 @@
       <a href="#parceiros">Parceiros</a>
       <a href="#empresa">Empresa</a>
     </nav>
-    <a class="botao botao-cheio botao-pequeno" href="https://wa.me/5598984437258?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20GKS" rel="noopener">Fale conosco</a>
+    <a class="botao botao-cheio botao-pequeno" href="https://wa.me/5598984437258?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20GKS" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
   </div>
 </header>
 
@@ -238,7 +264,7 @@
         </div>
         <span class="amostra">ÁgilCast · preços de exemplo</span>
       </div>
-      <figcaption>Caixa do Mercado Ágil e uma TV com o ÁgilCast. Dados e preços de exemplo.</figcaption>
+      <figcaption>Tela de venda do caixa do Mercado Ágil. Dados de exemplo.</figcaption>
     </figure>
   </div>
 
@@ -246,8 +272,8 @@
     <div class="fatos">
       <ul>
         <li><b>Vende sem internet</b><span>O caixa continua vendendo e tudo sobe depois.</span></li>
-        <li><b>NFC-e e NF-e</b><span>Notas emitidas pelo próprio sistema, com contingência.</span></li>
-        <li><b>Instalado na loja</b><span>Servidor no escritório, sem depender da nuvem para vender.</span></li>
+        <li><b>NFC-e e NF-e</b><span>Notas emitidas pelo próprio sistema. Se a Sefaz cair, a nota sai depois sozinha.</span></li>
+        <li><b>Instalado na loja</b><span>O sistema fica num computador da própria loja, não na internet.</span></li>
         <li><b>Suporte de perto</b><span>Atendimento pelo WhatsApp, com quem conhece a rotina.</span></li>
       </ul>
     </div>
@@ -264,9 +290,10 @@
         <h3 id="t-ma" class="produto-nome"><span class="ponto" aria-hidden="true"></span>Mercado Ágil</h3>
         <p class="produto-frase">Gestão e frente de caixa para mercados e atacarejos, do caixa ao financeiro.</p>
         <span class="situacao">Em implantação no primeiro cliente</span>
+        <p class="nota-situacao">Implantação acompanhada de perto, com os dados do sistema antigo.</p>
         <ul class="recursos verde">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Caixa com as teclas que o operador já conhece.</b> Mesmo menu numerado, as coisas no mesmo lugar.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Estoque e entrada de notas</b> pelo XML, etiquetas de gôndola e envio para a balança.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Estoque e entrada das notas de compra</b> direto do arquivo da nota, etiquetas de gôndola e envio para a balança.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Financeiro da loja:</b> crediário, contas a pagar e a receber, conferência de caixa e o resultado do mês.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Promoções e atacado,</b> com limite por venda, e relatórios de vendas.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Backup todo dia e atualização automática,</b> sem parar a loja. Os cadastros do sistema antigo vêm junto na implantação.</span></li>
@@ -285,30 +312,31 @@
           <svg class="ac-simbolo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="ac-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0066FF"/><stop offset="1" stop-color="#00C2FF"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#ac-g)"/><path d="M13 12.5v15l11-7.5z" fill="#fff"/><path d="M27 15.5a7 7 0 0 1 0 9M30.5 12.5a11.5 11.5 0 0 1 0 15" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
           <span><b>Ágil</b><i>Cast</i></span>
         </h3>
-        <p class="produto-frase">Mídia indoor: as TVs da loja mostrando ofertas, preços e anúncios, sem montar arte toda manhã.</p>
+        <p class="produto-frase">As TVs da loja mostrando ofertas, preços e anúncios, sem montar arte toda manhã.</p>
         <ul class="recursos azul">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Smart TV ou TV Stick comum.</b> Funciona no navegador da TV ou num aparelho Android ligado nela.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Smart TV ou TV comum.</b> Funciona no navegador da Smart TV ou num aparelhinho Android ligado na TV.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Passa mesmo sem internet.</b> A programação fica guardada no aparelho.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Uma programação por setor:</b> açougue, hortifrúti, padaria e caixas.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Painel de qualquer lugar,</b> pelo computador ou pelo celular.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Anúncios de parceiros,</b> com relatório do que foi exibido. Serve também para academias, clínicas e farmácias.</span></li>
         </ul>
-        <a class="botao botao-linha" href="https://agilcast.vercel.app/" rel="noopener">Conhecer o ÁgilCast<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="botao botao-linha" href="https://wa.me/5598984437258?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20%C3%81gilCast" rel="noopener">Quero ver o ÁgilCast<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="link-externo" href="https://agilcast.vercel.app/" target="_blank" rel="noopener">Ver o site do ÁgilCast<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="so-leitor"> (abre outro site)</span></a>
       </div>
       <figure class="vitrine vitrine-azul">
-        <div class="tv" role="img" aria-label="Exemplo de TV do açougue com o ÁgilCast: alcatra, frango inteiro e linguiça toscana com preço por quilo, e 20% de desconto na carne moída só hoje">
+        <div class="tv" role="img" aria-label="Exemplo de TV do hortifrúti com o ÁgilCast: tomate, banana prata e alface com preço, e 15% de desconto nas frutas só hoje">
           <div class="tv-tela">
             <div class="tv-ofertas">
-              <div class="tv-tit">Ofertas do açougue</div>
-              <div class="tv-item">Alcatra (kg) <b>R$ 39,90</b></div>
-              <div class="tv-item">Frango inteiro (kg) <b>R$ 11,49</b></div>
-              <div class="tv-item">Linguiça toscana (kg) <b>R$ 19,90</b></div>
+              <div class="tv-tit">Hortifrúti da semana</div>
+              <div class="tv-item">Tomate (kg) <b>R$ 6,99</b></div>
+              <div class="tv-item">Banana prata (kg) <b>R$ 5,49</b></div>
+              <div class="tv-item">Alface (unidade) <b>R$ 2,99</b></div>
             </div>
-            <div class="tv-lado"><div class="peq">Só hoje</div><div class="grande">-20%</div><div class="peq">Carne moída</div></div>
+            <div class="tv-lado"><div class="peq">Só hoje</div><div class="grande">-15%</div><div class="peq">Frutas</div></div>
           </div>
         </div>
         <div class="tv-pe"></div>
-        <figcaption>Programação de exemplo numa TV do açougue. Preços de exemplo.</figcaption>
+        <figcaption>Programação de exemplo numa TV do hortifrúti. Preços de exemplo.</figcaption>
       </figure>
     </article>
   </div>
@@ -347,7 +375,7 @@
     <div>
       <h2 id="t-empresa" class="titulo">Sobre a GKS.</h2>
       <p class="intro">A GKS Soluções Digitais desenvolve e licencia programas de computador para o comércio. Os sistemas são escritos do zero, no Brasil, lado a lado com quem usa todos os dias.</p>
-      <p class="intro">Cada tela nasce do jeito que a loja já trabalha e melhora por dentro.</p>
+      <p class="intro">As telas seguem o jeito que a loja já trabalha, para a equipe não precisar reaprender.</p>
     </div>
     <dl class="dados">
       <div><dt>Razão social</dt><dd>GKS Soluções Digitais Ltda</dd></div>
@@ -365,6 +393,7 @@
       <div>
         <h2 id="t-conversa">Vamos conversar sobre a sua loja?</h2>
         <p>Mande uma mensagem contando como a loja funciona hoje. A gente responde e marca uma demonstração.</p>
+        <p class="numero">WhatsApp <a href="https://wa.me/5598984437258?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20GKS" rel="noopener">(98) 98443-7258</a></p>
       </div>
       <div class="acoes">
         <a class="botao botao-cheio" href="https://wa.me/5598984437258?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20GKS" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Conversar no WhatsApp</a>
