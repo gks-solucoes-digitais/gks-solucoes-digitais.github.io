@@ -29,7 +29,7 @@ Software written from scratch for the reality of the interior store: installed i
 ## Capabilities and Constraints
 
 - Static site on GitHub Pages: plain HTML/CSS, one `index.html`, images in `img/`. No build step, no framework.
-- Primary action: WhatsApp (+55 98 98443-7258, link `https://wa.me/5598984437258`). Secondary: e-mail geankassiosilva@gmail.com.
+- Primary action: WhatsApp (+55 98 98443-7258, link `https://wa.me/5598984437258`). Secondary: e-mail contato@gkssolucoes.com.br.
 - Show legal name and CNPJ in the footer and company block; never the full street address (only "Belo Horizonte, MG").
 - Prices and plans are undecided: never show prices.
 - Product names may change later; the company name is the stable identity.
